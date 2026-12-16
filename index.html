@@ -3,629 +3,1978 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CIS2 & St. Lotus Supermarket</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Cishtoo Holding Co., Ltd. | Cis2 & St.Lotus Supermarkets</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- PapaParse CDN for parsing Google Sheets CSV -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <!-- Google Fonts: Inter & Padauk (for clean Myanmar typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Padauk', 'sans-serif'],
+                    },
+                    colors: {
+                        cishtoo: {
+                            teal: '#146266',
+                            green: '#009E52',
+                            red: '#EE2D3D',
+                            orange: '#F48B29',
+                        },
+                        cis2: {
+                            orange: '#F18805',
+                            teal: '#0B5D63',
+                            red: '#E60000',
+                            gold: '#D49A2A',
+                            light: '#FFF8F0'
+                        },
+                        lotus: {
+                            green: '#008D36',
+                            pink: '#E61C67',
+                            navy: '#1B365D',
+                            light: '#F2FBF5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        /* Custom smooth transitions and scrollbar hiding for category tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800" onclick="closeAllDropdowns(event)">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-cishtoo-teal selection:text-white flex flex-col min-h-screen">
 
-    <!-- Header & Navigation -->
-    <header class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+    <!-- Top Corporate Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             
-            <!-- Brand Logo -->
-            <a href="#" onclick="setActiveNav('home', event); resetCategoryFilter();" class="flex items-center gap-2">
-                <div class="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-lg shadow-sm">
-                    <i class="fa-solid fa-store"></i>
+            <!-- Brand / Logo Area -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <!-- Custom SVG Recreation of Cishtoo Holding Logo -->
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-11 h-11 flex-shrink-0" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Top CIS -->
+                        <path d="M28 12C15 12 6 21 6 33C6 45 15 54 28 54C35 54 40 51 43 47L36 40C34 42 31 44 28 44C21 44 16 39 16 33C16 27 21 22 28 22C31 22 34 24 36 26L43 19C40 15 35 12 28 12Z" fill="#009E52"/>
+                        <rect x="49" y="13" width="11" height="40" rx="2" fill="#EE2D3D"/>
+                        <path d="M84 12C73 12 66 18 66 25C66 33 73 36 82 38C89 39 92 41 92 44C92 47 89 49 83 49C77 49 73 46 70 43L64 50C68 55 75 58 83 58C95 58 103 52 103 43C103 35 96 31 86 29C79 28 77 26 77 24C77 21 80 19 85 19C90 19 94 21 97 24L103 17C98 13 91 12 84 12Z" fill="#F48B29"/>
+                        <!-- Bottom HTOO -->
+                        <rect x="8" y="62" width="9" height="16" fill="#146266"/>
+                        <rect x="33" y="62" width="9" height="16" fill="#146266"/>
+                        <rect x="8" y="84" width="9" height="16" fill="#146266"/>
+                        <rect x="33" y="84" width="9" height="16" fill="#146266"/>
+                        <!-- Smile Curve -->
+                        <path d="M12 78C12 85 15 90 20 93" stroke="#009E52" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M20 93C23 95 27 95 30 93" stroke="#EE2D3D" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M30 93C35 90 38 85 38 78" stroke="#F48B29" stroke-width="7" stroke-linecap="round"/>
+                        <!-- TOO -->
+                        <path d="M48 62H72V71H65V100H55V71H48V62Z" fill="#146266"/>
+                        <circle cx="85" cy="81" r="14" stroke="#146266" stroke-width="9"/>
+                        <circle cx="111" cy="81" r="14" stroke="#146266" stroke-width="9"/>
+                    </svg>
+                    <div class="hidden sm:block">
+                        <span class="block font-extrabold text-lg tracking-tight text-cishtoo-teal leading-none">CISHTOO HOLDING</span>
+                        <span class="block text-[11px] font-semibold tracking-widest text-slate-500 mt-1">COMPANY LIMITED</span>
+                    </div>
                 </div>
-                <div>
-                    <h1 class="font-bold text-gray-900 text-lg leading-none">CIS2 & St. Lotus</h1>
-                    <span class="text-xs text-emerald-600 font-semibold tracking-wider">SUPERMARKET NETWORK</span>
-                </div>
-            </a>
 
-            <!-- Search Bar -->
-            <div class="flex-1 max-w-md w-full order-3 sm:order-2">
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-                    <input type="text" id="searchInput" onkeyup="searchProducts()" placeholder="Search products, groceries..." 
-                        class="w-full pl-10 pr-4 py-2 text-sm bg-gray-100/80 border border-transparent rounded-full focus:bg-white focus:border-emerald-500 focus:outline-none transition">
+                <!-- Active Store Badge (Shown when inside a store) -->
+                <div id="active-store-badge" class="hidden items-center gap-2 pl-3 ml-1 border-l-2 border-slate-200">
+                    <span id="badge-store-name" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold text-white shadow-sm">
+                        Cis2 Supermarket
+                    </span>
                 </div>
             </div>
 
-            <!-- Navigation Links -->
-            <nav class="flex items-center gap-1 sm:gap-2 order-2 sm:order-3 relative">
-                <button id="nav-home" onclick="setActiveNav('home', event); resetCategoryFilter();" class="nav-btn px-3.5 py-1.5 rounded-full font-medium text-sm transition bg-emerald-600 text-white">
-                    Home
+            <!-- Right Controls: Switch Store & Language Toggle -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Switch Store Button (Visible only inside a store) -->
+                <button id="switch-store-btn" onclick="goHome()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+                    <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+                    <span data-i18n="switchStore">Switch Store</span>
                 </button>
-                
-                <!-- Categories Dropdown -->
-                <div class="relative dropdown-container">
-                    <button id="nav-categories" onclick="toggleDropdown('categoriesDropdown', event); setActiveNav('categories', event)" class="nav-btn px-3.5 py-1.5 rounded-full text-gray-600 hover:text-emerald-600 font-medium text-sm flex items-center gap-1.5 transition">
-                        Categories <i class="fa-solid fa-chevron-down text-[10px]"></i>
-                    </button>
-                    <div id="categoriesDropdown" onclick="event.stopPropagation()" class="hidden absolute left-0 sm:right-0 sm:left-auto mt-2 w-72 bg-white border border-gray-200 rounded-2xl shadow-xl p-3 z-50 max-h-96 overflow-y-auto hide-scrollbar space-y-1">
-                        <div class="px-3 py-2 border-b border-gray-100 flex items-center justify-between">
-                            <span class="font-bold text-xs text-gray-400 uppercase">Select Category</span>
-                            <button onclick="resetCategoryFilter()" class="text-[11px] text-emerald-600 font-bold hover:underline">Show All</button>
-                        </div>
-                        <div id="navCategoriesList"></div>
-                    </div>
-                </div>
 
-                <!-- Promotions Link -->
-                <a href="#promotionsSection" id="nav-promotions" onclick="setActiveNav('promotions', event)" class="nav-btn px-3.5 py-1.5 rounded-full text-gray-600 hover:text-emerald-600 font-medium text-sm transition">
-                    Promotions
-                </a>
-                
-                <!-- Stores Dropdown -->
-                <div class="relative dropdown-container">
-                    <button id="nav-stores" onclick="toggleDropdown('storesDropdown', event); setActiveNav('stores', event)" class="nav-btn px-3.5 py-1.5 rounded-full text-gray-600 hover:text-emerald-600 font-medium text-sm flex items-center gap-1.5 transition">
-                        Stores <i class="fa-solid fa-chevron-down text-[10px]"></i>
-                    </button>
-
-                    <div id="storesDropdown" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2 w-80 bg-white border border-gray-200 rounded-2xl shadow-xl p-5 z-50 space-y-3">
-                        <div class="flex items-center justify-between pb-1">
-                            <span class="font-bold text-gray-900 text-base">Select Store / Location</span>
-                            <span id="selectedBranchLabel" class="text-xs bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-full">All Stores</span>
-                        </div>
-
-                        <div class="space-y-1.5">
-                            <label class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">CHOOSE OPTION:</label>
-                            <div class="relative">
-                                <select id="storeSelectDropdown" onchange="selectStoreBranch(this.value)" 
-                                    class="w-full p-3 pl-10 pr-8 bg-gray-50 border border-gray-200 rounded-2xl text-xs font-semibold text-gray-800 appearance-none focus:outline-none focus:border-emerald-500 cursor-pointer shadow-sm">
-                                    <option value="all">🌐 All Stores (CIS2 & St. Lotus)</option>
-                                    <option value="cis2">🏬 CIS2 Store (Mandalay)</option>
-                                    <option value="stlotus">🏬 St. Lotus Store (Taunggyi)</option>
-                                </select>
-                                <i class="fa-solid fa-globe absolute left-3.5 top-1/2 -translate-y-1/2 text-cyan-600 text-sm"></i>
-                                <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs pointer-events-none"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- About Us Dropdown -->
-                <div class="relative dropdown-container">
-                    <button id="nav-about" onclick="toggleDropdown('aboutDropdown', event); setActiveNav('about', event)" class="nav-btn px-3.5 py-1.5 rounded-full text-gray-600 hover:text-emerald-600 font-medium text-sm flex items-center gap-1.5 transition">
-                        About Us <i class="fa-solid fa-chevron-down text-[10px]"></i>
-                    </button>
-                    <div id="aboutDropdown" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2 w-72 bg-white border border-gray-200 rounded-2xl shadow-xl p-4 z-50 space-y-2">
-                        <h3 class="font-bold text-gray-900 text-sm border-b pb-1">About CIS2 & St. Lotus</h3>
-                        <p class="text-xs text-gray-600 leading-relaxed">Providing fresh groceries and daily essentials across Mandalay and Taunggyi.</p>
-                    </div>
-                </div>
-            </nav>
+                <!-- Bilingual Language Switcher -->
+                <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-cishtoo-teal/20 hover:border-cishtoo-teal text-cishtoo-teal bg-teal-50/50 transition-all shadow-sm">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                    <span id="lang-label">မြန်မာ</span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 py-6 space-y-10">
-
-        <!-- Banner Auto Carousel -->
-        <div class="relative rounded-2xl overflow-hidden shadow-sm group">
-            <div id="bannerContainer" class="relative min-h-[300px] sm:min-h-[360px] flex items-center bg-gray-900 transition-all duration-700 bg-cover bg-center">
-                <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent"></div>
-                <div class="relative z-10 p-6 sm:p-10 max-w-xl text-white space-y-3">
-                    <span id="bannerTag" class="px-3 py-1 text-xs font-semibold bg-emerald-500/80 rounded-full backdrop-blur-sm">ALL STORES</span>
-                    <h2 id="bannerTitle" class="text-2xl sm:text-4xl font-extrabold leading-tight">Fresh Groceries, Delivered Fast</h2>
-                    <p id="bannerDesc" class="text-sm text-gray-200">Quality produce, household essentials and daily discounts.</p>
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: LANDING SCREEN (STORE SELECTION)                              -->
+    <!-- ===================================================================== -->
+    <main id="landing-view" class="flex-grow flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8 fade-in">
+        <div class="max-w-5xl mx-auto w-full">
+            <!-- Hero Welcome Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-cishtoo-teal text-xs sm:text-sm font-semibold mb-4">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-cishtoo-orange"></i>
+                    <span data-i18n="welcomeBadge">Welcome to Cishtoo Holding Co., Ltd.</span>
                 </div>
-            </div>
-            <div class="absolute bottom-4 right-4 z-20 flex gap-2" id="bannerDots"></div>
-        </div>
-
-        <!-- Categories & Products Grid Section -->
-        <section id="productsSection" class="space-y-4">
-            <div class="flex items-center justify-between border-b border-gray-200 pb-3">
-                <div class="flex items-center gap-3">
-                    <!-- Dynamic Back Button -->
-                    <button id="backBtn" onclick="goBackLevel()" class="hidden px-3 py-1 rounded-full bg-gray-100 hover:bg-emerald-100 hover:text-emerald-700 text-gray-700 text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
-                        <i class="fa-solid fa-arrow-left"></i> Back
-                    </button>
-
-                    <div class="flex items-center gap-2">
-                        <h2 class="text-xl font-bold text-gray-900" id="currentCategoryTitle">All Products</h2>
-                        <span id="activeBranchBadge" class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full">All Branches</span>
-                    </div>
-                </div>
-
-                <button onclick="resetCategoryFilter()" class="text-xs font-semibold text-emerald-600 hover:underline">Show All</button>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4 leading-tight" data-i18n="selectStoreTitle">
+                    Choose Your Preferred Supermarket
+                </h1>
+                <p class="text-slate-600 text-base sm:text-lg" data-i18n="selectStoreSubtitle">
+                    Explore available daily essentials, fresh produce, and exclusive in-store promotions at our two retail branches.
+                </p>
             </div>
 
-            <!-- Content Area (Grid for Categories or Products) -->
-            <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
-        </section>
-
-        <!-- Promotions Section -->
-        <section id="promotionsSection" class="bg-emerald-50/60 p-6 sm:p-8 rounded-3xl border border-emerald-100/60 space-y-6">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h2 class="text-2xl font-bold text-gray-900">Promotions & Deals</h2>
-                    <p class="text-xs text-gray-500 mt-1">Limited time offers from CIS2 & St. Lotus</p>
-                </div>
-                <a href="#" class="text-emerald-700 text-xs font-bold hover:underline flex items-center gap-1">
-                    View All <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition space-y-3 flex flex-col justify-between p-3">
-                    <div class="relative rounded-xl overflow-hidden h-44">
-                        <img src="https://ik.imagekit.io/stlotus/Promotion/pos%20full%20screen%20lotus.jpg" class="w-full h-full object-cover">
-                        <span class="absolute top-2.5 left-2.5 bg-emerald-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">St.Lotus</span>
-                        <span class="absolute top-2.5 right-2.5 bg-red-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">20% OFF</span>
-                    </div>
-                    <div class="px-1 space-y-1.5">
-                        <h3 class="font-bold text-gray-900 text-base">Noodle Fair</h3>
-                        <p class="text-xs text-gray-500 leading-relaxed line-clamp-2">ခေါက်ဆွဲကြိုက်သူများအတွက်</p>
-                    </div>
-                    <div class="px-1 pt-2 flex items-center justify-between text-xs border-t border-gray-50">
-                        <span class="text-gray-400 font-medium">2026-08-28 - 2026-09-17</span>
-                        <a href="#" class="text-emerald-700 font-bold hover:underline flex items-center gap-1">Shop Now <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition space-y-3 flex flex-col justify-between p-3">
-                    <div class="relative rounded-xl overflow-hidden h-44">
-                        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
-                        <span class="absolute top-2.5 left-2.5 bg-emerald-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">CIS2</span>
-                        <span class="absolute top-2.5 right-2.5 bg-red-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">15% OFF</span>
-                    </div>
-                    <div class="px-1 space-y-1.5">
-                        <h3 class="font-bold text-gray-900 text-base">Fresh Fruit Festival</h3>
-                        <p class="text-xs text-gray-500 leading-relaxed line-clamp-2">Get the freshest fruits imported daily from local farms.</p>
-                    </div>
-                    <div class="px-1 pt-2 flex items-center justify-between text-xs border-t border-gray-50">
-                        <span class="text-gray-400 font-medium">2026-06-15 - 2026-07-15</span>
-                        <a href="#" class="text-emerald-700 font-bold hover:underline flex items-center gap-1">Shop Now <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition space-y-3 flex flex-col justify-between p-3">
-                    <div class="relative rounded-xl overflow-hidden h-44">
-                        <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
-                        <span class="absolute top-2.5 left-2.5 bg-amber-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">St. Lotus</span>
-                        <span class="absolute top-2.5 right-2.5 bg-red-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">25% OFF</span>
-                    </div>
-                    <div class="px-1 space-y-1.5">
-                        <h3 class="font-bold text-gray-900 text-base">St. Lotus Deals</h3>
-                        <p class="text-xs text-gray-500 leading-relaxed line-clamp-2">Visit St. Lotus branch in Taunggyi and enjoy special discounts!</p>
-                    </div>
-                    <div class="px-1 pt-2 flex items-center justify-between text-xs border-t border-gray-50">
-                        <span class="text-gray-400 font-medium">2026-06-01 - 2026-07-01</span>
-                        <a href="#" class="text-emerald-700 font-bold hover:underline flex items-center gap-1">Shop Now <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- FOOTER SECTION WITH DIRECT GOOGLE MAP LINKS -->
-    <footer class="bg-black text-gray-300 pt-12 pb-10 border-t border-gray-900 mt-16">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Store Selection Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
                 
-                <!-- Column 1: Our Address (Direct Google Maps Location Links) -->
-                <div class="space-y-4">
-                    <h3 class="font-bold text-white text-base">Our Address</h3>
-                    <div class="space-y-4 text-xs text-gray-400">
-                        
-                        <!-- CIS2 Store Mandalay Exact Location -->
-                        <div class="space-y-1.5">
-                            <p class="font-bold text-emerald-400 text-sm">CIS2 Supermarket (Mandalay)</p>
-                            <p class="flex items-start gap-2">
-                                <i class="fa-solid fa-location-dot text-emerald-500 mt-0.5"></i> 
-                                No. 413/3, 35th St, Between 62nd & 63rd, Mandalay
-                            </p>
-                            <p class="flex items-center gap-2">
-                                <i class="fa-solid fa-phone text-emerald-500"></i> +95 9 790 970 500
-                            </p>
-                            <!-- Direct Google Maps Exact Location Search -->
-                            <a href="https://www.google.com/maps/search/?api=1&query=CIS2+Supermarket+Mandalay" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] bg-emerald-950 text-emerald-400 border border-emerald-800 px-3 py-1 rounded-full font-semibold hover:bg-emerald-800 hover:text-white transition mt-1">
-                                <i class="fa-solid fa-map-location-dot"></i> View Location on Google Maps
-                            </a>
+                <!-- CARD 1: CIS 2 SUPERMARKET -->
+                <div onclick="selectStore('cis2')" class="group relative bg-white rounded-3xl p-6 sm:p-8 border-2 border-slate-200 hover:border-cis2-orange shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden">
+                    <!-- Decorative Top Gradient Bar -->
+                    <div class="absolute top-0 left-0 right-0 h-2.5 bg-gradient-to-r from-cis2-orange via-cis2-teal to-cis2-red"></div>
+                    
+                    <div>
+                        <!-- Cis2 Brand Logo Box -->
+                        <div class="h-28 rounded-2xl bg-cis2-light border border-orange-100 flex items-center justify-center p-4 mb-6 group-hover:scale-[1.02] transition-transform">
+                            <svg class="h-20 w-auto" viewBox="0 0 280 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Leaf Frame -->
+                                <path d="M45 10H85V55C85 72 72 85 55 85H15V40C15 23 28 10 45 10Z" stroke="#F18805" stroke-width="7" fill="white"/>
+                                <!-- Teal Leaf -->
+                                <path d="M42 20C52 20 58 28 58 38C48 38 42 30 42 20Z" fill="#0B5D63"/>
+                                <!-- Red Body -->
+                                <path d="M42 42C52 42 58 48 58 58V75C48 75 42 68 42 58V42Z" fill="#E60000"/>
+                                <!-- CIS 2 Text -->
+                                <text x="102" y="55" font-family="Georgia, serif" font-weight="bold" font-size="48" fill="#0B5D63">CIS</text>
+                                <text x="205" y="55" font-family="Georgia, serif" font-weight="bold" font-size="50" fill="#E60000">2</text>
+                                <text x="103" y="76" font-family="Georgia, serif" font-weight="bold" font-size="14" letter-spacing="1.5" fill="#D49A2A">SUPERMARKET</text>
+                            </svg>
                         </div>
 
-                        <!-- St. Lotus Store Taunggyi Exact Location -->
-                        <div class="space-y-1.5 pt-2 border-t border-gray-800">
-                            <p class="font-bold text-amber-400 text-sm">St. Lotus Supermarket (Taunggyi)</p>
-                            <p class="flex items-start gap-2">
-                                <i class="fa-solid fa-location-dot text-amber-500 mt-0.5"></i> 
-                                No. 197, Yae Htwet Oo Road, Taunggyi
-                            </p>
-                            <p class="flex items-center gap-2">
-                                <i class="fa-solid fa-phone text-amber-500"></i> +95 9 651 755 994
-                            </p>
-                            <!-- Direct Google Maps Exact Location Search -->
-                            <a href="https://www.google.com/maps/search/?api=1&query=St.+Lotus+Supermarket+Taunggyi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] bg-amber-950 text-amber-400 border border-amber-800 px-3 py-1 rounded-full font-semibold hover:bg-amber-800 hover:text-white transition mt-1">
-                                <i class="fa-solid fa-map-location-dot"></i> View Location on Google Maps
-                            </a>
+                        <div class="flex items-center justify-between mb-2">
+                            <h2 class="text-2xl font-extrabold text-slate-900 group-hover:text-cis2-teal transition-colors">Cis2 Supermarket</h2>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-cis2-orange" data-i18n="branchOne">Branch 01</span>
                         </div>
-
-                        <p class="flex items-center gap-2 pt-2 border-t border-gray-800">
-                            <i class="fa-solid fa-envelope text-emerald-500"></i> info.cis2lotus@gmail.com
+                        <p class="text-slate-600 text-sm sm:text-base mb-6" data-i18n="cis2Desc">
+                            Your neighborhood destination for fresh groceries, household supplies, snacks, and everyday family value.
                         </p>
                     </div>
+
+                    <button class="w-full py-3.5 px-6 rounded-2xl bg-cis2-teal group-hover:bg-cis2-orange text-white font-bold text-base flex items-center justify-center gap-2 transition-colors shadow-sm">
+                        <span data-i18n="enterCis2">Browse Cis2 Catalog</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
                 </div>
 
-                <!-- Column 2: Information -->
-                <div class="space-y-4">
-                    <h3 class="font-bold text-white text-base">Information</h3>
-                    <ul class="space-y-2 text-xs text-gray-400">
-                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
-                        <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
-                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
-                        <li><a href="#" class="hover:text-white transition">Frequently Questions</a></li>
-                        <li><a href="#" class="hover:text-white transition">Customer Service</a></li>
-                    </ul>
-                </div>
+                <!-- CARD 2: ST.LOTUS SUPERMARKET -->
+                <div onclick="selectStore('lotus')" class="group relative bg-white rounded-3xl p-6 sm:p-8 border-2 border-slate-200 hover:border-lotus-pink shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden">
+                    <!-- Decorative Top Gradient Bar -->
+                    <div class="absolute top-0 left-0 right-0 h-2.5 bg-gradient-to-r from-lotus-green via-lotus-pink to-lotus-navy"></div>
+                    
+                    <div>
+                        <!-- St.Lotus Brand Logo Box -->
+                        <div class="h-28 rounded-2xl bg-lotus-light border border-emerald-100 flex items-center justify-center p-4 mb-6 group-hover:scale-[1.02] transition-transform">
+                            <svg class="h-20 w-auto" viewBox="0 0 290 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Green L Leaf -->
+                                <path d="M35 12H58L40 65H20L35 12Z" fill="#008D36"/>
+                                <path d="M42 65C42 52 54 45 68 45C68 58 56 65 42 65Z" fill="#008D36"/>
+                                <text x="33" y="28" font-family="Arial, sans-serif" font-style="italic" font-weight="bold" font-size="11" fill="white">ST.</text>
+                                <!-- Pink Lotus Circle -->
+                                <circle cx="95" cy="44" r="21" fill="#E61C67"/>
+                                <!-- White Lotus Petals -->
+                                <path d="M95 27C99 35 99 45 95 52C91 45 91 35 95 27Z" fill="white"/>
+                                <path d="M84 32C90 38 92 46 91 52C85 48 82 40 84 32Z" fill="white"/>
+                                <path d="M106 32C100 38 98 46 99 52C105 48 108 40 106 32Z" fill="white"/>
+                                <path d="M77 40C84 43 88 48 89 53C82 52 77 47 77 40Z" fill="white"/>
+                                <path d="M113 40C106 43 102 48 101 53C108 52 113 47 113 40Z" fill="white"/>
+                                <!-- Green Base inside circle -->
+                                <path d="M78 55C85 52 91 55 95 51C99 55 105 52 112 55C108 61 102 65 95 65C88 65 82 61 78 55Z" fill="#008D36"/>
+                                <!-- TUS Text -->
+                                <text x="122" y="63" font-family="Arial, sans-serif" font-weight="900" font-size="52" fill="#E61C67">TUS</text>
+                                <!-- SUPERMARKET -->
+                                <text x="20" y="83" font-family="Arial, sans-serif" font-weight="bold" font-size="14" letter-spacing="5.5" fill="#1B365D">SUPERMARKET</text>
+                            </svg>
+                        </div>
 
-                <!-- Column 3: Categories -->
-                <div class="space-y-4">
-                    <h3 class="font-bold text-white text-base">Categories</h3>
-                    <ul class="space-y-2 text-xs text-gray-400">
-                        <li><a href="#" onclick="selectMainCategory('Grocery')" class="hover:text-white transition">Grocery</a></li>
-                        <li><a href="#" onclick="selectMainCategory('Nutrition & Confectionery')" class="hover:text-white transition">Nutrition & Confectionery</a></li>
-                        <li><a href="#" onclick="selectMainCategory('Baking Food')" class="hover:text-white transition">Baking Food</a></li>
-                        <li><a href="#" onclick="selectMainCategory('Beverage')" class="hover:text-white transition">Beverage</a></li>          
-                    </ul>
+                        <div class="flex items-center justify-between mb-2">
+                            <h2 class="text-2xl font-extrabold text-slate-900 group-hover:text-lotus-pink transition-colors">St.Lotus Supermarket</h2>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-pink-100 text-lotus-pink" data-i18n="branchTwo">Branch 02</span>
+                        </div>
+                        <p class="text-slate-600 text-sm sm:text-base mb-6" data-i18n="lotusDesc">
+                            Premium selection of fresh farm produce, beauty & cosmetics, imported snacks, and modern lifestyle goods.
+                        </p>
+                    </div>
+
+                    <button class="w-full py-3.5 px-6 rounded-2xl bg-lotus-green group-hover:bg-lotus-pink text-white font-bold text-base flex items-center justify-center gap-2 transition-colors shadow-sm">
+                        <span data-i18n="enterLotus">Browse St.Lotus Catalog</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
                 </div>
 
             </div>
+        </div>
+    </main>
 
-            <div class="border-t border-gray-900 mt-10 pt-6 text-center text-xs text-gray-500">
-                <p>&copy; 2026 CIS2 & St. Lotus Supermarket. All rights reserved.</p>
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: STORE CATALOG, PROMOTIONS & CONTACT VIEW                      -->
+    <!-- ===================================================================== -->
+    <div id="store-view" class="hidden flex-grow flex flex-col fade-in">
+        
+        <!-- Store Sub-Navigation Bar -->
+        <div id="store-subnav" class="bg-white border-b border-slate-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between overflow-x-auto no-scrollbar py-3 gap-2">
+                    <!-- Main Section Tabs -->
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <button onclick="switchTab('catalog')" id="tab-catalog" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all whitespace-nowrap">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                            <span data-i18n="navCatalog">Products Catalog</span>
+                        </button>
+                        
+                        <button onclick="switchTab('promotions')" id="tab-promotions" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all whitespace-nowrap relative">
+                            <i data-lucide="tag" class="w-4 h-4"></i>
+                            <span data-i18n="navPromotions">Promotions</span>
+                            <span class="flex h-2 w-2 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                            </span>
+                        </button>
+
+                        <button onclick="switchTab('contact')" id="tab-contact" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all whitespace-nowrap">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span data-i18n="navContact">Store Info & Map</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Info Pill (Desktop) -->
+                    <div class="hidden lg:flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-100 px-3.5 py-2 rounded-xl">
+                        <i data-lucide="info" class="w-4 h-4 text-slate-400"></i>
+                        <span data-i18n="catalogNotice">In-store showcase only • Visit our branch to purchase</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Store Hero Banner -->
+        <div id="store-banner" class="py-8 sm:py-10 px-4 sm:px-6 lg:px-8 text-white transition-colors duration-300">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold mb-3">
+                        <span>Cishtoo Holding Co., Ltd.</span>
+                    </div>
+                    <h1 id="store-hero-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
+                        Cis2 Supermarket
+                    </h1>
+                    <p id="store-hero-subtitle" class="text-white/90 text-sm sm:text-base max-w-2xl">
+                        Browse our wide range of fresh products, household goods, and daily essentials.
+                    </p>
+                </div>
+                
+                <!-- Quick Action to Promotions -->
+                <button onclick="switchTab('promotions')" class="px-5 py-3 rounded-2xl bg-white text-slate-900 font-bold text-sm shadow-lg hover:scale-105 transition-transform flex items-center gap-2 flex-shrink-0">
+                    <i data-lucide="percent" class="w-4 h-4 text-red-500"></i>
+                    <span data-i18n="viewSpecialOffers">View Special Offers</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SECTION A: PRODUCTS CATALOG                                     -->
+        <!-- =============================================================== -->
+        <section id="section-catalog" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 fade-in">
+            
+            <!-- Search & Category Filter Controls -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <!-- Search Bar -->
+                <div class="relative w-full md:w-80">
+                    <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="product-search" oninput="renderProducts()" placeholder="Search products..." class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-cishtoo-teal text-sm shadow-sm">
+                </div>
+
+                <!-- Item Count Display -->
+                <div class="text-sm font-medium text-slate-500">
+                    <span data-i18n="showingText">Showing</span> 
+                    <span id="product-count" class="font-bold text-slate-900">0</span> 
+                    <span data-i18n="itemsText">available items</span>
+                </div>
+            </div>
+
+            <!-- Dynamic Category Pills (Scalable for adding more categories anytime) -->
+            <div id="category-filters" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-6">
+                <!-- Category buttons injected by JavaScript -->
+            </div>
+
+            <!-- Product Grid (Photo + Name only, clean & modern) -->
+            <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+                <!-- Product cards injected by JavaScript -->
+            </div>
+
+            <!-- Empty State when no search match -->
+            <div id="empty-products" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
+                <div class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-4 text-slate-400">
+                    <i data-lucide="package-search" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1" data-i18n="noProductsFound">No matching products found</h3>
+                <p class="text-slate-500 text-sm" data-i18n="tryDifferentSearch">Try clearing your search or selecting a different category.</p>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION B: PROMOTIONS & SPECIAL OFFERS                          -->
+        <!-- =============================================================== -->
+        <section id="section-promotions" class="hidden max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 fade-in">
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2" data-i18n="promoHeader">Current Promotions & Special Offers</h2>
+                <p class="text-slate-600 text-sm sm:text-base" data-i18n="promoSubheader">Check out our latest seasonal discounts, bundle deals, and member exclusives available in-store.</p>
+            </div>
+
+            <!-- Promotions Grid -->
+            <div id="promotions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Promotion cards injected by JavaScript -->
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION C: STORE INFORMATION, HOURS & GOOGLE MAP                -->
+        <!-- =============================================================== -->
+        <section id="section-contact" class="hidden max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 fade-in">
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2" data-i18n="contactHeader">Store Location & Contact Details</h2>
+                <p class="text-slate-600 text-sm sm:text-base" data-i18n="contactSubheader">Visit us in person or call ahead to inquire about product availability.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left Column: Store Details Card -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+                    <div class="space-y-6">
+                        <!-- Store Name -->
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Cishtoo Holding Co., Ltd.</span>
+                            <h3 id="contact-store-name" class="text-2xl font-extrabold text-slate-900 mt-1">Cis2 Supermarket</h3>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="flex items-start gap-4">
+                            <div id="contact-icon-bg-1" class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 text-white">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm" data-i18n="addressLabel">Store Address</h4>
+                                <p id="contact-address" class="text-slate-600 text-sm mt-1 leading-relaxed">
+                                    No. 124, Bogyoke Aung San Road, Taunggyi, Shan State, Myanmar
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="flex items-start gap-4">
+                            <div id="contact-icon-bg-2" class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 text-white">
+                                <i data-lucide="phone-call" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm" data-i18n="phoneLabel">Phone Number</h4>
+                                <p id="contact-phone" class="text-slate-600 text-sm mt-1 font-medium">
+                                    +95 9 790 123 456, +95 81 212 345
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Opening Hours -->
+                        <div class="flex items-start gap-4">
+                            <div id="contact-icon-bg-3" class="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 text-white">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm" data-i18n="hoursLabel">Opening Hours</h4>
+                                <p id="contact-hours" class="text-slate-600 text-sm mt-1">
+                                    Daily Open: 8:00 AM – 8:00 PM
+                                </p>
+                                <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700" data-i18n="openDaily">
+                                    Open Every Day
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Copy Address & Open Google Maps Helper Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <button onclick="copyStoreAddress()" class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span id="copy-btn-text" data-i18n="copyAddress">Copy Address</span>
+                        </button>
+                        <a id="open-map-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-2xl bg-cishtoo-teal hover:opacity-90 text-white font-bold text-sm flex items-center justify-center gap-2 transition-opacity shadow-sm">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                            <span data-i18n="openGoogleMaps">Open Google Maps</span>
+                        </a>
+                    </div>
+
+                    <!-- Direct Viber & Facebook Messenger Contact Buttons -->
+                    <div class="pt-4 border-t border-slate-100">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3" data-i18n="instantChatLabel">Instant Chat & Inquiries</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <a id="contact-viber-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-2xl bg-[#7360F2] hover:bg-[#5e4ad6] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M11.4 0C5.5 0 .7 4.4.7 10.1c0 3.1 1.4 5.9 3.7 7.8v3.9c0 .4.4.7.8.5l3.5-1.9c.9.2 1.8.3 2.7.3 5.9 0 10.7-4.4 10.7-10.1S17.3 0 11.4 0zm5.6 14.3c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.2-3.6-.8-3.1-1.3-5-4.4-5.2-4.6-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.3-.4.5-.2.2-.4.4-.5.6-.2.2-.4.4-.2.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.2.1.8-.1 1.4z"/></svg>
+                                <span data-i18n="chatViber">Chat on Viber</span>
+                            </a>
+                            <a id="contact-messenger-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-2xl bg-[#0084FF] hover:bg-[#006ee6] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 4.974 0 11.111c0 3.497 1.745 6.616 4.472 8.652V24l4.086-2.242c1.09.301 2.246.464 3.442.464 6.627 0 12-4.974 12-11.111C24 4.974 18.627 0 12 0zm1.191 14.963l-3.055-3.26-5.963 3.26L10.732 8l3.131 3.259L19.752 8l-6.561 6.963z"/></svg>
+                                <span data-i18n="chatMessenger">Messenger</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Google Map Embed -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-3 border border-slate-200 shadow-sm min-h-[360px] flex flex-col">
+                    <iframe 
+                        id="store-map-iframe"
+                        class="w-full h-full min-h-[340px] rounded-2xl border-0 flex-grow"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Custom Toast Message Box (Replaces alert) -->
+    <div id="toast-box" class="fixed bottom-6 left-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+            <span id="toast-message">Address copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Floating Quick-Contact Widget (Bottom Right) -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3">
+        <!-- Expandable Chat Options -->
+        <div id="floating-chat-menu" class="hidden flex-col gap-2.5 bg-white p-3.5 rounded-3xl shadow-2xl border border-slate-200 w-64 fade-in">
+            <div class="px-2 py-1 border-b border-slate-100">
+                <p id="float-store-title" class="font-extrabold text-slate-900 text-xs">Cishtoo Holding Co., Ltd.</p>
+                <p class="text-[11px] text-slate-500" data-i18n="floatChatSub">Ask us anything via Viber or Messenger</p>
+            </div>
+            <a id="float-viber-link" href="viber://chat?number=%2B959790970500" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-2xl bg-[#7360F2]/10 hover:bg-[#7360F2] text-[#7360F2] hover:text-white transition-all font-bold text-xs">
+                <span class="w-8 h-8 rounded-xl bg-[#7360F2] text-white flex items-center justify-center flex-shrink-0">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.4 0C5.5 0 .7 4.4.7 10.1c0 3.1 1.4 5.9 3.7 7.8v3.9c0 .4.4.7.8.5l3.5-1.9c.9.2 1.8.3 2.7.3 5.9 0 10.7-4.4 10.7-10.1S17.3 0 11.4 0zm5.6 14.3c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.2-3.6-.8-3.1-1.3-5-4.4-5.2-4.6-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.3-.4.5-.2.2-.4.4-.5.6-.2.2-.4.4-.2.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.2.1.8-.1 1.4z"/></svg>
+                </span>
+                <div class="text-left">
+                    <span class="block" data-i18n="chatViber">Chat on Viber</span>
+                    <span id="float-viber-num" class="text-[10px] opacity-80 font-normal">09 790 970500</span>
+                </div>
+            </a>
+            <a id="float-messenger-link" href="https://m.me/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-2xl bg-[#0084FF]/10 hover:bg-[#0084FF] text-[#0084FF] hover:text-white transition-all font-bold text-xs">
+                <span class="w-8 h-8 rounded-xl bg-[#0084FF] text-white flex items-center justify-center flex-shrink-0">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 4.974 0 11.111c0 3.497 1.745 6.616 4.472 8.652V24l4.086-2.242c1.09.301 2.246.464 3.442.464 6.627 0 12-4.974 12-11.111C24 4.974 18.627 0 12 0zm1.191 14.963l-3.055-3.26-5.963 3.26L10.732 8l3.131 3.259L19.752 8l-6.561 6.963z"/></svg>
+                </span>
+                <div class="text-left">
+                    <span class="block" data-i18n="chatMessenger">Messenger</span>
+                    <span class="text-[10px] opacity-80 font-normal" data-i18n="fbPageChat">Facebook Page Chat</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Main Toggle Button -->
+        <button onclick="toggleFloatingChat()" class="group flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-cishtoo-teal hover:bg-slate-900 text-white font-bold text-sm shadow-xl hover:scale-105 transition-all">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span data-i18n="contactUsFloat">Chat With Us</span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ADMIN LOGIN MODAL (PIN: 1234)                                         -->
+    <!-- ===================================================================== -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl border border-slate-200 fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="lock" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-center text-slate-900 mb-1" data-i18n="adminLoginTitle">Admin Access</h3>
+            <p class="text-xs text-center text-slate-500 mb-5" data-i18n="adminLoginSub">Enter Admin PIN to manage products, categories & promotions (Default: 1234)</p>
+            
+            <input type="password" id="admin-pin-input" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-full text-center tracking-[0.5em] text-2xl font-bold py-3 px-4 rounded-2xl bg-slate-100 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-cishtoo-teal mb-2">
+            <p id="admin-pin-error" class="hidden text-xs text-red-600 text-center font-semibold mb-3" data-i18n="wrongPin">Incorrect PIN. Please try 1234.</p>
+
+            <div class="flex gap-2.5 mt-4">
+                <button onclick="closeAdminLogin()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors" data-i18n="cancelBtn">Cancel</button>
+                <button onclick="verifyAdminPin()" class="flex-1 py-3 rounded-xl bg-cishtoo-teal hover:opacity-90 text-white font-bold text-sm transition-opacity" data-i18n="unlockBtn">Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ADMIN PANEL DASHBOARD MODAL                                           -->
+    <!-- ===================================================================== -->
+    <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            
+            <!-- Admin Modal Header -->
+            <div class="bg-slate-900 text-white px-5 sm:px-8 py-4 flex items-center justify-between flex-shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="settings" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-extrabold text-base sm:text-lg leading-tight" data-i18n="adminPanelTitle">Store Management Admin Panel</h2>
+                        <p class="text-[11px] text-slate-400" data-i18n="adminPanelSub">Add, edit, or delete products, categories & promotions</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="resetDemoData()" class="px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-bold transition-colors" title="Reset to original sample data">
+                        <span data-i18n="resetBtn">Reset Default</span>
+                    </button>
+                    <button onclick="closeAdminPanel()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Store Selector & Sub-Tabs -->
+            <div class="bg-slate-50 border-b border-slate-200 px-5 sm:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 flex-shrink-0">
+                <!-- Store Selector inside Admin -->
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-500" data-i18n="managingStore">Managing Store:</span>
+                    <select id="admin-store-select" onchange="renderAdminView()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-cishtoo-teal">
+                        <option value="cis2">Cis2 Supermarket (Mandalay)</option>
+                        <option value="lotus">St.Lotus Supermarket (Taunggyi)</option>
+                    </select>
+                </div>
+
+                <!-- Admin Section Tabs -->
+                <div class="flex items-center gap-1.5 bg-slate-200/70 p-1 rounded-xl overflow-x-auto no-scrollbar">
+                    <button onclick="switchAdminTab('products')" id="admin-tab-products" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition-all whitespace-nowrap" data-i18n="tabProducts">Products</button>
+                    <button onclick="switchAdminTab('categories')" id="admin-tab-categories" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap" data-i18n="tabCategories">Categories</button>
+                    <button onclick="switchAdminTab('promotions')" id="admin-tab-promotions" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap" data-i18n="tabPromotions">Promotions</button>
+                    <button onclick="switchAdminTab('social')" id="admin-tab-social" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap" data-i18n="tabSocial">Viber & Messenger</button>
+                </div>
+            </div>
+
+            <!-- Admin Modal Scrollable Body -->
+            <div class="p-5 sm:p-8 overflow-y-auto flex-grow space-y-6">
+                
+                <!-- 1. ADMIN PRODUCTS TAB -->
+                <div id="admin-sec-products" class="space-y-6">
+                    <!-- Add / Edit Product Form -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                        <h3 id="prod-form-title" class="font-extrabold text-slate-900 text-sm mb-4 flex items-center gap-2">
+                            <i data-lucide="plus-circle" class="w-4 h-4 text-cishtoo-teal"></i>
+                            <span data-i18n="addNewProduct">Add New Product</span>
+                        </h3>
+                        <input type="hidden" id="edit-prod-id" value="">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="catLabel">Category</label>
+                                <select id="prod-cat-input" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cishtoo-teal"></select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="nameEnLabel">Product Name (English)</label>
+                                <input type="text" id="prod-en-input" placeholder="e.g. Fresh Apples" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cishtoo-teal">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="nameMmLabel">Product Name (Myanmar)</label>
+                                <input type="text" id="prod-mm-input" placeholder="ဥပမာ - ပန်းသီး" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cishtoo-teal">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="photoLabel">Product Photo (Upload or URL)</label>
+                                <div class="flex items-center gap-2">
+                                    <label class="cursor-pointer px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold whitespace-nowrap flex items-center gap-1">
+                                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                        <span data-i18n="uploadBtn">Upload</span>
+                                        <input type="file" accept="image/*" onchange="handleImageUpload(event, 'prod-img-input')" class="hidden">
+                                    </label>
+                                    <input type="text" id="prod-img-input" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-cishtoo-teal">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-end gap-2 mt-4">
+                            <button id="cancel-edit-prod-btn" onclick="resetProductForm()" class="hidden px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold" data-i18n="cancelBtn">Cancel</button>
+                            <button onclick="saveProduct()" class="px-5 py-2.5 rounded-xl bg-cishtoo-teal hover:opacity-90 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="save" class="w-4 h-4"></i>
+                                <span id="save-prod-btn-text" data-i18n="saveProductBtn">Save Product</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Existing Products List -->
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm mb-3" data-i18n="existingProducts">Existing Products in Selected Store</h4>
+                        <div id="admin-products-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                    </div>
+                </div>
+
+                <!-- 2. ADMIN CATEGORIES TAB -->
+                <div id="admin-sec-categories" class="hidden space-y-6">
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                        <h3 class="font-extrabold text-slate-900 text-sm mb-4 flex items-center gap-2">
+                            <i data-lucide="folder-plus" class="w-4 h-4 text-cishtoo-teal"></i>
+                            <span data-i18n="addNewCategory">Add New Category (Applies to Both Stores)</span>
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="catEnLabel">Category Name (English)</label>
+                                <input type="text" id="cat-en-input" placeholder="e.g. Bakery & Bread" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="catMmLabel">Category Name (Myanmar)</label>
+                                <input type="text" id="cat-mm-input" placeholder="ဥပမာ - ပေါင်မုန့်နှင့် ကိတ်မုန့်" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="catIconLabel">Icon Style</label>
+                                <select id="cat-icon-input" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm">
+                                    <option value="tag">General Tag</option>
+                                    <option value="apple">Fresh Produce / Fruit</option>
+                                    <option value="wheat">Groceries / Grains</option>
+                                    <option value="home">Household</option>
+                                    <option value="shopping-bag">Personal Goods</option>
+                                    <option value="cookie">Snacks / Bakery</option>
+                                    <option value="sparkles">Cosmetics / Beauty</option>
+                                    <option value="coffee">Beverages / Drinks</option>
+                                    <option value="baby">Baby & Kids</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex justify-end mt-4">
+                            <button onclick="addCategory()" class="px-5 py-2.5 rounded-xl bg-cishtoo-teal hover:opacity-90 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span data-i18n="addCatBtn">Add Category</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm mb-3" data-i18n="existingCategories">All Product Categories</h4>
+                        <div id="admin-categories-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+                    </div>
+                </div>
+
+                <!-- 3. ADMIN PROMOTIONS TAB -->
+                <div id="admin-sec-promotions" class="hidden space-y-6">
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                        <h3 id="promo-form-title" class="font-extrabold text-slate-900 text-sm mb-4 flex items-center gap-2">
+                            <i data-lucide="megaphone" class="w-4 h-4 text-cishtoo-teal"></i>
+                            <span data-i18n="addNewPromo">Add New Promotion</span>
+                        </h3>
+                        <input type="hidden" id="edit-promo-id" value="">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Badge Tag (English)</label>
+                                <input type="text" id="promo-badge-en" placeholder="e.g. WEEKEND DEAL" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Badge Tag (Myanmar)</label>
+                                <input type="text" id="promo-badge-mm" placeholder="ဥပမာ - အထူးလျှော့ဈေး" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Promotion Title (English)</label>
+                                <input type="text" id="promo-title-en" placeholder="e.g. Buy 1 Get 1 Free" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Promotion Title (Myanmar)</label>
+                                <input type="text" id="promo-title-mm" placeholder="ဥပမာ - ၁ ခုဝယ် ၁ ခုလက်ဆောင်" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Description (English)</label>
+                                <textarea id="promo-desc-en" rows="2" placeholder="Promotion details..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Description (Myanmar)</label>
+                                <textarea id="promo-desc-mm" rows="2" placeholder="ပရိုမိုးရှင်း အသေးစိတ်..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Valid Period (English & Myanmar)</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="text" id="promo-valid-en" placeholder="e.g. Until Sunday" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs">
+                                    <input type="text" id="promo-valid-mm" placeholder="ဥပမာ - တနင်္ဂနွေနေ့အထိ" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="promoPhotoLabel">Banner Photo (Upload or URL)</label>
+                                <div class="flex items-center gap-2">
+                                    <label class="cursor-pointer px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold whitespace-nowrap flex items-center gap-1">
+                                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                        <span data-i18n="uploadBtn">Upload</span>
+                                        <input type="file" accept="image/*" onchange="handleImageUpload(event, 'promo-img-input')" class="hidden">
+                                    </label>
+                                    <input type="text" id="promo-img-input" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-end gap-2 mt-4">
+                            <button id="cancel-edit-promo-btn" onclick="resetPromoForm()" class="hidden px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold" data-i18n="cancelBtn">Cancel</button>
+                            <button onclick="savePromotion()" class="px-5 py-2.5 rounded-xl bg-cishtoo-teal hover:opacity-90 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="save" class="w-4 h-4"></i>
+                                <span id="save-promo-btn-text" data-i18n="savePromoBtn">Save Promotion</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm mb-3" data-i18n="existingPromos">Active Promotions in Selected Store</h4>
+                        <div id="admin-promos-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+                </div>
+
+                <!-- 4. ADMIN SOCIAL LINKS TAB (Viber & Messenger Settings) -->
+                <div id="admin-sec-social" class="hidden space-y-6">
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                        <h3 class="font-extrabold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                            <i data-lucide="message-square" class="w-4 h-4 text-cishtoo-teal"></i>
+                            <span data-i18n="socialSettingsTitle">Viber & Facebook Messenger Links</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-4" data-i18n="socialSettingsSub">Update the Viber phone number (with country code e.g. +959...) and Facebook Messenger link for the selected store.</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="viberNumLabel">Viber Phone Number (International Format)</label>
+                                <input type="text" id="social-viber-input" placeholder="e.g. +959790970500" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cishtoo-teal">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="messengerLinkLabel">Facebook Messenger Link (m.me/yourpage)</label>
+                                <input type="text" id="social-messenger-input" placeholder="e.g. https://m.me/cis2supermarket" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cishtoo-teal">
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end mt-4">
+                            <button onclick="saveSocialLinks()" class="px-5 py-2.5 rounded-xl bg-cishtoo-teal hover:opacity-90 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="save" class="w-4 h-4"></i>
+                                <span data-i18n="saveSocialBtn">Save Contact Links</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Message Box (Replaces alert) -->
+    <!-- Corporate Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-center sm:text-left">
+                    <p onclick="handleSecretAdminTrigger()" class="font-bold text-slate-900 text-sm cursor-pointer select-none" title="Cishtoo Holding Co., Ltd.">Cishtoo Holding Co., Ltd.</p>
+                    <p class="text-slate-500 text-xs mt-0.5" data-i18n="footerTagline">
+                        Operating Cis2 Supermarket & St.Lotus Supermarket
+                    </p>
+                </div>
+                <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+                    <button onclick="selectStore('cis2')" class="hover:text-cis2-orange transition-colors">Cis2 Supermarket</button>
+                    <span>•</span>
+                    <button onclick="selectStore('lotus')" class="hover:text-lotus-pink transition-colors">St.Lotus Supermarket</button>
+                    <span>•</span>
+                    <button onclick="goHome()" class="hover:text-cishtoo-teal transition-colors" data-i18n="homeLink">Home</button>
+                </div>
             </div>
         </div>
     </footer>
 
-    <!-- Script Logic -->
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT DATA & APPLICATION LOGIC                                   -->
+    <!-- ===================================================================== -->
     <script>
-        // Google Sheet CSV URL (သင့် Google Sheet CSV Link ဖြင့် အစားထိုးပါ)
-        const googleSheetCSVUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRzliuIgUI1m47wTRk9kK8C7h6jpbb5-ncn04opUlXDkqhPP-IopsoTAAvOftzQ7NFqgov1hcavFrKy/pub?output=csv";
-
-        // Sub-categories များတွင် image URL များ ထည့်သွင်းထားပါသည်
-        const allCategories = [
-            { 
-                name: "Grocery", 
-                image: "https://ik.imagekit.io/stlotus/Grocery/Grocery.png?updatedAt=1787570630535",
-                subCategories: [
-                    { name: "Rice", image: "https://ik.imagekit.io/stlotus/Grocery/Rice.jpg" },
-                    { name: "Cooking Oils", image: "https://ik.imagekit.io/stlotus/Grocery/Cooking%20Oils.jpg" },
-                    { name: "Cooking Ingredients", image: "https://ik.imagekit.io/stlotus/Grocery/Cooking%20Ingredients.png" },
-                    { name: "Kitchen Dry Foods", image: "https://ik.imagekit.io/stlotus/Grocery/Kitchen%20Dry%20Foods.jpg" },
-                    { name: "Local & Traditional Foods", image: "https://ik.imagekit.io/stlotus/Grocery/Local%20Food.jpg" },
-                    { name: "Noodle, Pasta & Hot Pot", image: "https://ik.imagekit.io/stlotus/Grocery/Noodle%20,%20Pasta%20&%20Hot%20Pot.jpg" },
-                    { name: "Baby Milk Powder & Food", image: "https://ik.imagekit.io/stlotus/Grocery/Baby%20Milk%20Powder%20&%20Food.jpg" }
-                ]
+        // 1. BILINGUAL DICTIONARY (ENGLISH & MYANMAR)
+        const i18n = {
+            en: {
+                switchStore: "Switch Store",
+                welcomeBadge: "Welcome to Cishtoo Holding Co., Ltd.",
+                selectStoreTitle: "Choose Your Preferred Supermarket",
+                selectStoreSubtitle: "Explore available daily essentials, fresh produce, and exclusive in-store promotions at our two retail branches.",
+                branchOne: "Branch 01",
+                branchTwo: "Branch 02",
+                cis2Desc: "Your neighborhood destination for fresh groceries, household supplies, snacks, and everyday family value.",
+                lotusDesc: "Premium selection of fresh farm produce, beauty & cosmetics, imported snacks, and modern lifestyle goods.",
+                enterCis2: "Browse Cis2 Catalog",
+                enterLotus: "Browse St.Lotus Catalog",
+                navCatalog: "Products Catalog",
+                navPromotions: "Promotions",
+                navContact: "Store Info & Map",
+                catalogNotice: "In-store showcase only • Visit our branch to purchase",
+                viewSpecialOffers: "View Special Offers",
+                searchPlaceholder: "Search products by name...",
+                showingText: "Showing",
+                itemsText: "available items",
+                allCategories: "All Categories",
+                noProductsFound: "No matching products found",
+                tryDifferentSearch: "Try clearing your search or selecting a different category.",
+                promoHeader: "Current Promotions & Special Offers",
+                promoSubheader: "Check out our latest seasonal discounts, bundle deals, and member exclusives available in-store.",
+                contactHeader: "Store Location & Contact Details",
+                contactSubheader: "Visit us in person or call ahead to inquire about product availability.",
+                addressLabel: "Store Address",
+                phoneLabel: "Phone Number",
+                hoursLabel: "Opening Hours",
+                openDaily: "Open Every Day",
+                copyAddress: "Copy Address",
+                openGoogleMaps: "Open Google Maps",
+                copiedToast: "Store address copied to clipboard!",
+                footerTagline: "Operating Cis2 Supermarket & St.Lotus Supermarket",
+                homeLink: "Home",
+                validUntil: "Valid Until:",
+                adminBtn: "Admin",
+                adminLoginTitle: "Admin Access",
+                adminLoginSub: "Enter Admin PIN to manage products, categories & promotions (Default: 1234)",
+                wrongPin: "Incorrect PIN. Please try 1234.",
+                cancelBtn: "Cancel",
+                unlockBtn: "Unlock",
+                adminPanelTitle: "Store Management Admin Panel",
+                adminPanelSub: "Add, edit, or delete products, categories & promotions",
+                resetBtn: "Reset Default",
+                managingStore: "Managing Store:",
+                tabProducts: "Products",
+                tabCategories: "Categories",
+                tabPromotions: "Promotions",
+                addNewProduct: "Add New Product",
+                catLabel: "Category",
+                nameEnLabel: "Product Name (English)",
+                nameMmLabel: "Product Name (Myanmar)",
+                photoLabel: "Product Photo (Upload or URL)",
+                uploadBtn: "Upload",
+                saveProductBtn: "Save Product",
+                existingProducts: "Existing Products in Selected Store",
+                addNewCategory: "Add New Category (Applies to Both Stores)",
+                catEnLabel: "Category Name (English)",
+                catMmLabel: "Category Name (Myanmar)",
+                catIconLabel: "Icon Style",
+                addCatBtn: "Add Category",
+                existingCategories: "All Product Categories",
+                addNewPromo: "Add New Promotion",
+                promoPhotoLabel: "Banner Photo (Upload or URL)",
+                savePromoBtn: "Save Promotion",
+                existingPromos: "Active Promotions in Selected Store",
+                instantChatLabel: "Instant Chat & Inquiries",
+                chatViber: "Chat on Viber",
+                chatMessenger: "Messenger",
+                floatChatSub: "Ask us anything via Viber or Messenger",
+                fbPageChat: "Facebook Page Chat",
+                contactUsFloat: "Chat With Us",
+                tabSocial: "Viber & Messenger",
+                socialSettingsTitle: "Viber & Facebook Messenger Links",
+                socialSettingsSub: "Update the Viber phone number (e.g. +959...) and Facebook Messenger link for the selected store.",
+                viberNumLabel: "Viber Phone Number (International Format)",
+                messengerLinkLabel: "Facebook Messenger Link (m.me/yourpage)",
+                saveSocialBtn: "Save Contact Links"
             },
-            { 
-                name: "Nutrition & Confectionery", 
-                image: "https://ik.imagekit.io/stlotus/Grocery/Nutrition%20&%20Confectionery.png?updatedAt=1787570777150",
-                subCategories: [
-                    { name: "Biscuits", image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=300&q=80" },
-                    { name: "Chocolates", image: "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=300&q=80" },
-                    { name: "Snacks", image: "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=300&q=80" }
-                ]
-            },
-            { 
-                name: "Beverage", 
-                image: "https://ik.imagekit.io/stlotus/Category%20Icon/Beverage.png?updatedAt=1787645694663", 
-                subCategories: [
-                    { name: "Soft Drinks", image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=300&q=80" },
-                    { name: "Juice", image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=300&q=80" },
-                    { name: "Tea & Coffee", image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=300&q=80" }
-                ] 
-            },
-            { 
-                name: "Chilled Food", 
-                image: "https://ik.imagekit.io/stlotus/Category%20Icon/Chilled%20Food.jpg?updatedAt=1787645694242", 
-                subCategories: [
-                    { name: "Milk", image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=300&q=80" },
-                    { name: "Yogurt", image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=300&q=80" }
-                ] 
-            },
-            { 
-                name: "Electronic & Home Appliances", 
-                image: "https://ik.imagekit.io/stlotus/Category%20Icon/Electronic%20&%20Home%20Appliances.png?updatedAt=1787645694043", 
-                subCategories: [
-                    { name: "Kitchen Appliances", image: "https://ik.imagekit.io/stlotus/Sub%20Category/Kitchen%20Appliances.png?updatedAt=1787803333580" },
-                    { name: "Gas Cooker", image: "https://ik.imagekit.io/stlotus/Sub%20Category/Gas%20Cooker.png?updatedAt=1787803333092" },
-                    { name: "Home & Small Appliances", image: "https://ik.imagekit.io/stlotus/Sub%20Category/Home%20&%20Small%20Appliances.png?updatedAt=1787803333179" },
-                    { name: "Battery & Lighting Accessories", image: "https://ik.imagekit.io/stlotus/Sub%20Category/Battery%20&%20Lighting%20Accessories.png?updatedAt=1787803333142" }
-                ] 
-            },
-            { 
-                name: "Household Essentials", 
-                image: "https://ik.imagekit.io/stlotus/Category%20Icon/Household%20Essentials.png?updatedAt=1787645696035", 
-                subCategories: [
-                    { name: "Detergent", image: "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=300&q=80" }
-                ] 
+            mm: {
+                switchStore: "ဆိုင်ပြောင်းရန်",
+                welcomeBadge: "Cishtoo Holding Co., Ltd. မှ ကြိုဆိုပါသည်",
+                selectStoreTitle: "သင်ဝင်ရောက်ကြည့်ရှုလိုသော Supermarket ကို ရွေးချယ်ပါ",
+                selectStoreSubtitle: "ကျွန်ုပ်တို့၏ ဆိုင်ခွဲ ၂ ခုတွင် ရရှိနိုင်သော လတ်ဆတ်သည့် စားသောက်ကုန်များ၊ လူသုံးကုန်ပစ္စည်းများနှင့် အထူးပရိုမိုးရှင်းများကို ဝင်ရောက်ကြည့်ရှုနိုင်ပါသည်။",
+                branchOne: "ဆိုင်ခွဲ (၁)",
+                branchTwo: "ဆိုင်ခွဲ (၂)",
+                cis2Desc: "လတ်ဆတ်သော ဟင်းသီးဟင်းရွက်၊ စားသောက်ကုန်ခြောက်၊ အိမ်သုံးပစ္စည်းနှင့် မုန့်ပဲသရေစာမျိုးစုံကို တစ်နေရာတည်းတွင် ကြည့်ရှုနိုင်ပါသည်။",
+                lotusDesc: "အရည်အသွေးမြင့် လတ်ဆတ်သော အသားငါး၊ အလှကုန်ပစ္စည်းများ၊ နိုင်ငံခြားဖြစ် မုန့်မျိုးစုံနှင့် လူသုံးကုန်ပစ္စည်းများ စုံလင်စွာရှိပါသည်။",
+                enterCis2: "Cis2 ပစ္စည်းစာရင်း ကြည့်မည်",
+                enterLotus: "St.Lotus ပစ္စည်းစာရင်း ကြည့်မည်",
+                navCatalog: "ပစ္စည်းစာရင်းများ",
+                navPromotions: "ပရိုမိုးရှင်းများ",
+                navContact: "ဆိုင်လိပ်စာနှင့် မြေပုံ",
+                catalogNotice: "ဆိုင်တွင်းရှိ ပစ္စည်းများကို ဖော်ပြထားခြင်းဖြစ်ပါသည် • ဆိုင်သို့ လာရောက်ဝယ်ယူနိုင်ပါသည်",
+                viewSpecialOffers: "အထူးပရိုမိုးရှင်းများ ကြည့်ရန်",
+                searchPlaceholder: "ပစ္စည်းနာမည် ရိုက်ထည့်၍ ရှာဖွေပါ...",
+                showingText: "စုစုပေါင်း",
+                itemsText: "မျိုး ပြသထားပါသည်",
+                allCategories: "အမျိုးအစား အားလုံး",
+                noProductsFound: "ရှာဖွေသော ပစ္စည်းမတွေ့ရှိပါ",
+                tryDifferentSearch: "အခြားပစ္စည်းအမည်ဖြင့် ပြန်လည်ရှာဖွေကြည့်ပါ သို့မဟုတ် အမျိုးအစား ပြောင်းရွေးပါ။",
+                promoHeader: "လက်ရှိ ပရိုမိုးရှင်းနှင့် အထူးလျှော့ဈေးများ",
+                promoSubheader: "ဆိုင်ခွဲတွင် ရရှိနိုင်သော နောက်ဆုံးပေါ် အထူးပရိုမိုးရှင်း အစီအစဉ်များကို ကြည့်ရှုနိုင်ပါသည်။",
+                contactHeader: "ဆိုင်လိပ်စာနှင့် ဆက်သွယ်ရန် အချက်အလက်များ",
+                contactSubheader: "ဆိုင်သို့ လူကိုယ်တိုင် လာရောက်ဝယ်ယူရန် သို့မဟုတ် ဖုန်းဆက်မေးမြန်းရန် အောက်ပါလိပ်စာအတိုင်း ဆက်သွယ်နိုင်ပါသည်။",
+                addressLabel: "ဆိုင်လိပ်စာ",
+                phoneLabel: "ဖုန်းနံပါတ်",
+                hoursLabel: "ဆိုင်ဖွင့်ချိန်",
+                openDaily: "နေ့စဉ် ပိတ်ရက်မရှိ ဖွင့်လှစ်ပါသည်",
+                copyAddress: "လိပ်စာ ကူးယူမည်",
+                openGoogleMaps: "Google Map တွင်ကြည့်ရန်",
+                copiedToast: "ဆိုင်လိပ်စာကို ကူးယူပြီးပါပြီ!",
+                footerTagline: "Cis2 Supermarket နှင့် St.Lotus Supermarket တို့ကို ဖွင့်လှစ်ထားပါသည်",
+                homeLink: "ပင်မစာမျက်နှာ",
+                validUntil: "ပရိုမိုးရှင်းကာလ -",
+                adminBtn: "စီမံခန့်ခွဲရန်",
+                adminLoginTitle: "Admin ဝင်ရောက်ရန်",
+                adminLoginSub: "ပစ္စည်းနှင့် ပရိုမိုးရှင်းများ ပြင်ဆင်ရန် PIN နံပါတ် ရိုက်ထည့်ပါ (စမ်းသပ်နံပါတ်: 1234)",
+                wrongPin: "PIN နံပါတ် မှားယွင်းနေပါသည်။ 1234 ကို စမ်းကြည့်ပါ။",
+                cancelBtn: "ပိတ်မည်",
+                unlockBtn: "ဝင်မည်",
+                adminPanelTitle: "ဆိုင်ပစ္စည်းနှင့် ပရိုမိုးရှင်း စီမံခန့်ခွဲမှုစနစ်",
+                adminPanelSub: "ပစ္စည်းအသစ်ထည့်ခြင်း၊ ပြင်ဆင်ခြင်းနှင့် ဖျက်ခြင်းများ ပြုလုပ်နိုင်ပါသည်",
+                resetBtn: "မူလအတိုင်းပြန်ထားမည်",
+                managingStore: "ပြင်ဆင်မည့်ဆိုင် -",
+                tabProducts: "ပစ္စည်းများ",
+                tabCategories: "အမျိုးအစားများ",
+                tabPromotions: "ပရိုမိုးရှင်းများ",
+                addNewProduct: "ပစ္စည်းအသစ် ထည့်ရန်",
+                catLabel: "အမျိုးအစား",
+                nameEnLabel: "ပစ္စည်းနာမည် (English)",
+                nameMmLabel: "ပစ္စည်းနာမည် (မြန်မာ)",
+                photoLabel: "ပစ္စည်းဓာတ်ပုံ (ပုံတင်ရန် သို့မဟုတ် Link)",
+                uploadBtn: "ပုံတင်မည်",
+                saveProductBtn: "သိမ်းဆည်းမည်",
+                existingProducts: "လက်ရှိထည့်သွင်းထားသော ပစ္စည်းများ",
+                addNewCategory: "ပစ္စည်းအမျိုးအစား အသစ်ထပ်တိုးရန်",
+                catEnLabel: "အမျိုးအစားအမည် (English)",
+                catMmLabel: "အမျိုးအစားအမည် (မြန်မာ)",
+                catIconLabel: "ပုံသင်္ကေတ",
+                addCatBtn: "အမျိုးအစား ထည့်မည်",
+                existingCategories: "ပစ္စည်းအမျိုးအစား အားလုံး",
+                addNewPromo: "ပရိုမိုးရှင်းအသစ် ထည့်ရန်",
+                promoPhotoLabel: "ပရိုမိုးရှင်းပုံ (ပုံတင်ရန် သို့မဟုတ် Link)",
+                savePromoBtn: "ပရိုမိုးရှင်း သိမ်းမည်",
+                existingPromos: "လက်ရှိ ပရိုမိုးရှင်းများ",
+                instantChatLabel: "တိုက်ရိုက် စာပို့မေးမြန်းရန်",
+                chatViber: "Viber ဖြင့် မေးမြန်းရန်",
+                chatMessenger: "Messenger ဖြင့် မေးမြန်းရန်",
+                floatChatSub: "သိလိုသည်များကို Viber သို့မဟုတ် Messenger မှ မေးမြန်းနိုင်ပါသည်",
+                fbPageChat: "Facebook Page မှ စာပို့ရန်",
+                contactUsFloat: "ဆက်သွယ်မေးမြန်းရန်",
+                tabSocial: "Viber နှင့် Messenger",
+                socialSettingsTitle: "Viber နှင့် Facebook Messenger လင့်ခ်များ ပြင်ဆင်ရန်",
+                socialSettingsSub: "သက်ဆိုင်ရာ ဆိုင်ခွဲအလိုက် Viber ဖုန်းနံပါတ် (+959...) နှင့် Facebook Messenger Link တို့ကို ပြင်ဆင်နိုင်ပါသည်။",
+                viberNumLabel: "Viber ဖုန်းနံပါတ် (+959 ဖြင့်စပါ)",
+                messengerLinkLabel: "Facebook Messenger Link (ဥပမာ - https://m.me/...)",
+                saveSocialBtn: "ဆက်သွယ်ရန် လင့်ခ်များ သိမ်းမည်"
             }
-        ];
-
-        // Default local products list (Google Sheets မချိတ်ရသေးချိန် သို့မဟုတ် Fetching လုပ်နေစဉ်ပြရန်)
-        let products = [
-            { id: 1, name: "Paw San Rice 5kg", category: "Grocery", subCategory: "Rice", store: "all", image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300&q=80" },
-            { id: 2, name: "Sunflower Cooking Oil 1L", category: "Grocery", subCategory: "Cooking Oils", store: "all", image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=300&q=80" },
-            { id: 3, name: "Fish Sauce 500ml", category: "Grocery", subCategory: "Cooking Ingredients", store: "cis2", image: "https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=300&q=80" },
-            { id: 4, name: "Fresh Cow Milk 1L", category: "Chilled Food", subCategory: "Milk", store: "stlotus", image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=300&q=80" },
-            { id: 5, name: "Chocolate Biscuit Box", category: "Nutrition & Confectionery", subCategory: "Biscuits", store: "all", image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=300&q=80" }
-        ];
-
-        const bannerStoreData = {
-            all: [
-                { img: "https://ik.imagekit.io/stlotus/Banner%20Images/All001.jpg", tag: "ALL STORES", title: "Fresh Groceries Network", desc: "Top produce available across Mandalay and Taunggyi." },
-                { img: "https://ik.imagekit.io/stlotus/Banner%20Images/All002.jpg", tag: "ALL STORES", title: "Best Daily Discounts", desc: "Save more on your daily essential shopping." }
-            ],
-            cis2: [
-                { img: "https://ik.imagekit.io/stlotus/Banner%20Images/Cis01%20copy.jpg?updatedAt=1787389212184", tag: "CIS2 MANDALAY", title: "CIS2 Supermarket Mandalay", desc: "Located at 35th Street, Mandalay." }
-            ],
-            stlotus: [
-                { img: "https://ik.imagekit.io/stlotus/Banner%20Images/Lotus06%20copy.jpg?updatedAt=1787389212170", tag: "ST. LOTUS TAUNGGYI", title: "St. Lotus Supermarket Taunggyi", desc: "Located at Yae Htwet Oo Road, Taunggyi." }
-            ]
         };
 
-        let activeBranch = 'all';
-        let activeCategory = 'all';
-        let activeSubCategory = 'all';
-        let currentSlide = 0;
-        let slideInterval = null;
+        // 2. FLEXIBLE & SCALABLE CATEGORIES LIST (Easy to add new categories anytime)
+        const defaultCategoriesData = [
+            { id: 'fresh', icon: 'apple', en: 'Fresh Produce, Meat & Fish', mm: 'ဟင်းသီးဟင်းရွက်နှင့် အသားငါး' },
+            { id: 'dry', icon: 'wheat', en: 'Dry Groceries', mm: 'စားသောက်ကုန်ခြောက်' },
+            { id: 'household', icon: 'home', en: 'Household Items', mm: 'အိမ်သုံးပစ္စည်း' },
+            { id: 'personal', icon: 'shopping-bag', en: 'Personal Care & Goods', mm: 'လူသုံးကုန်ပစ္စည်း' },
+            { id: 'snacks', icon: 'cookie', en: 'Snacks & Beverages', mm: 'မုန့်ပဲသရေစာ' },
+            { id: 'cosmetics', icon: 'sparkles', en: 'Cosmetics & Beauty', mm: 'အလှကုန်' }
+            // Future categories can simply be appended here!
+        ];
 
-        window.addEventListener('DOMContentLoaded', () => {
-            fetchProductsFromGoogleSheet();
-            renderNavCategories();
-            renderCategoryOrProducts();
-            initBannerCarousel();
-        });
+        // 3. STORE CONFIGURATIONS, PRODUCTS (Photo + Name only), PROMOTIONS & CONTACT INFO
+        const defaultStoresData = {
+            cis2: {
+                name: 'Cis2 Supermarket',
+                heroSubtitleEn: 'Fresh groceries, household essentials, and everyday value for your family.',
+                heroSubtitleMm: 'မိသားစုနေ့စဉ်သုံး စားသောက်ကုန်နှင့် အိမ်သုံးပစ္စည်းမျိုးစုံကို စုံလင်စွာ ရရှိနိုင်ပါသည်။',
+                theme: {
+                    bannerBg: 'bg-gradient-to-r from-cis2-teal to-cis2-orange',
+                    badgeBg: 'bg-cis2-orange',
+                    activeTab: 'bg-cis2-teal text-white shadow-sm',
+                    inactiveTab: 'text-slate-600 hover:bg-orange-50 hover:text-cis2-orange',
+                    activeCat: 'bg-cis2-orange text-white border-cis2-orange shadow-sm',
+                    iconBg: 'bg-cis2-teal',
+                    promoBadge: 'bg-cis2-red text-white'
+                },
+                contact: {
+                    addressEn: 'No.413/3, 35th Street, Bet: 62nd x 63rd Street, Mahar Myaing 2, Mandalay',
+                    addressMm: 'အမှတ် ၄၁၃/၃၊ ၃၅ လမ်း၊ ၆၂ လမ်း နှင့် ၆၃ လမ်းကြား၊ မဟာမြိုင် (၂)၊ မန္တလေးမြို့။',
+                    phone: '09 790 970500',
+                    viberNumber: '+959790970500',
+                    messengerUrl: 'https://m.me/',
+                    hoursEn: 'Daily Open: 8:00 AM – 8:00 PM',
+                    hoursMm: 'နေ့စဉ် ဖွင့်ချိန် - နံနက် ၈:၀၀ နာရီ မှ ည ၈:၀၀ နာရီ အထိ',
+                    mapUrl: 'https://maps.google.com/maps?q=CIS+2+SUPERMARKET+35th+Street+Mandalay&t=&z=16&ie=UTF8&iwloc=&output=embed',
+                    directMapLink: 'https://maps.app.goo.gl/LqnucsDKdDUMcqBf8'
+                },
+                products: [
+                    { id: 101, category: 'fresh', en: 'Organic Shan Highland Vegetables', mm: 'ရှမ်းပြည်ထွက် လတ်ဆတ်သော ဟင်းသီးဟင်းရွက်များ', img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=500&q=80' },
+                    { id: 102, category: 'fresh', en: 'Fresh Farm Chicken & Cuts', mm: 'လတ်ဆတ်သော ကြက်သားနှင့် အသားလွှာများ', img: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=500&q=80' },
+                    { id: 103, category: 'dry', en: 'Premium Paw San Hmwe Rice (24 Pyi)', mm: 'ပေါ်ဆန်းမွှေး ဆန်အိတ် (၂၄ ပြည်)', img: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=500&q=80' },
+                    { id: 104, category: 'dry', en: 'Pure Peanut Cooking Oil (5L)', mm: 'မြေပဲဆီသန့် (၅ လီတာဘူး)', img: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=500&q=80' },
+                    { id: 105, category: 'household', en: 'Liquid Laundry Detergent & Softener', mm: 'အဝတ်လျှော်ဆပ်ပြာရည်နှင့် အမွှေးဆီ', img: 'https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=500&q=80' },
+                    { id: 106, category: 'household', en: 'Kitchen Dishwashing & Sponge Set', mm: 'ပန်းကန်ဆေးဆပ်ပြာရည်နှင့် သန့်ရှင်းရေးသုံးပစ္စည်း', img: 'https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=500&q=80' },
+                    { id: 107, category: 'personal', en: 'Herbal Shampoo & Body Wash', mm: 'ခေါင်းလျှော်ရည်နှင့် ရေချိုးဆပ်ပြာရည်', img: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80' },
+                    { id: 108, category: 'snacks', en: 'Assorted Potato Chips & Crackers', mm: 'အာလူးကြော်နှင့် ဘီစကစ်မုန့်မျိုးစုံ', img: 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=500&q=80' },
+                    { id: 109, category: 'snacks', en: 'Shan Green Tea & 3-in-1 Coffee Mix', mm: 'ရှမ်းလက်ဖက်ခြောက်နှင့် ကော်ဖီမစ်ထုပ်များ', img: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=500&q=80' },
+                    { id: 110, category: 'cosmetics', en: 'Daily UV Protection Sunscreen Lotion', mm: 'နေရောင်ကာ လိုးရှင်းနှင့် အသားအရေထိန်းပစ္စည်း', img: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80' }
+                ],
+                promotions: [
+                    {
+                        id: 'p1',
+                        badgeEn: 'WEEKEND SPECIAL',
+                        badgeMm: 'စနေ၊ တနင်္ဂနွေ အထူးအစီအစဉ်',
+                        titleEn: 'Fresh Market Morning Deals',
+                        titleMm: 'မနက်ခင်း လတ်ဆတ်ဟင်းသီးဟင်းရွက် အထူးလျှော့ဈေး',
+                        descEn: 'Enjoy special bundle discounts on all fresh highland vegetables, fruits, and fresh meat every Saturday & Sunday morning.',
+                        descMm: 'စနေနှင့် တနင်္ဂနွေ မနက်ပိုင်းတိုင်း လတ်ဆတ်သော ဟင်းသီးဟင်းရွက်၊ သစ်သီးဝလံနှင့် အသားငါးများကို အထူးသက်သာသော နှုန်းထားဖြင့် ဝယ်ယူနိုင်ပါသည်။',
+                        validEn: 'Every Weekend (7:30 AM – 12:00 PM)',
+                        validMm: 'အပတ်စဉ် စနေ၊ တနင်္ဂနွေ မနက် ၇:၃၀ မှ ၁၂:၀၀ ထိ',
+                        img: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=80'
+                    },
+                    {
+                        id: 'p2',
+                        badgeEn: 'FAMILY BUNDLE',
+                        badgeMm: 'မိသားစု အထူးပက်ကေ့ချ်',
+                        titleEn: 'Kitchen Essentials Combo Pack',
+                        titleMm: 'မီးဖိုချောင်သုံး စားသောက်ကုန်ခြောက် အထူးအစီအစဉ်',
+                        descEn: 'Buy any 24-Pyi Rice Bag together with 5L Cooking Oil and receive a complimentary household dishwashing gift set.',
+                        descMm: 'ပေါ်ဆန်းမွှေးဆန်အိတ်နှင့် ဆီဘူးကြီး တွဲဖက်ဝယ်ယူသူတိုင်းအတွက် အိမ်သုံးပန်းကန်ဆေးဆပ်ပြာရည် လက်ဆောင်ရရှိပါမည်။',
+                        validEn: 'End of This Month',
+                        validMm: 'ယခုလကုန်အထိ',
+                        img: 'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=700&q=80'
+                    },
+                    {
+                        id: 'p3',
+                        badgeEn: 'BUY 2 GET 1',
+                        badgeMm: '၂ ခုဝယ် ၁ ခုလက်ဆောင်',
+                        titleEn: 'Snacks & Beverages Festival',
+                        titleMm: 'မုန့်ပဲသရေစာနှင့် အချိုရည်ပွဲတော်',
+                        descEn: 'Mix and match selected biscuits, instant noodles, and refreshing fruit juices with Buy 2 Get 1 Free offers in-store.',
+                        descMm: 'သတ်မှတ်ထားသော ဘီစကစ်မုန့်မျိုးစုံ၊ ခေါက်ဆွဲခြောက်နှင့် သစ်သီးဖျော်ရည်ဗူးများကို ၂ ခုဝယ် ၁ ခု အခမဲ့ ရယူနိုင်ပါပြီ။',
+                        validEn: 'While Stocks Last',
+                        validMm: 'ပစ္စည်းလက်ကျန်ရှိသည်အထိ',
+                        img: 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=700&q=80'
+                    }
+                ]
+            },
 
-        // Google Sheet CSV ဖတ်ယူမည့် Function
-        function fetchProductsFromGoogleSheet() {
-            if (!googleSheetCSVUrl || googleSheetCSVUrl === "") return;
+            lotus: {
+                name: 'St.Lotus Supermarket',
+                heroSubtitleEn: 'Fresh farm produce, beauty & cosmetics, and modern lifestyle shopping experience.',
+                heroSubtitleMm: 'လတ်ဆတ်သော စားသောက်ကုန်များ၊ အလှကုန်နှင့် ခေတ်မီလူသုံးကုန်ပစ္စည်းများ စုံလင်စွာ ရရှိနိုင်ပါသည်။',
+                theme: {
+                    bannerBg: 'bg-gradient-to-r from-lotus-green via-emerald-600 to-lotus-pink',
+                    badgeBg: 'bg-lotus-pink',
+                    activeTab: 'bg-lotus-pink text-white shadow-sm',
+                    inactiveTab: 'text-slate-600 hover:bg-pink-50 hover:text-lotus-pink',
+                    activeCat: 'bg-lotus-green text-white border-lotus-green shadow-sm',
+                    iconBg: 'bg-lotus-green',
+                    promoBadge: 'bg-lotus-pink text-white'
+                },
+                contact: {
+                    addressEn: 'Yay Htwet Oo Street, Kan Shay Quarter, Taunggyi, Shan State',
+                    addressMm: 'ရေထွက်ဦးလမ်း၊ ကန်ရှေ့ရပ်၊ တောင်ကြီးမြို့',
+                    phone: '09 40477 6405, 09 65175 5994',
+                    viberNumber: '+959404776405',
+                    messengerUrl: 'https://m.me/',
+                    hoursEn: 'Daily Open: 8:00 AM – 8:00 PM',
+                    hoursMm: 'နေ့စဉ် ဖွင့်ချိန် - နံနက် ၈:၀၀ နာရီ မှ ည ၈:၀၀ နာရီ အထိ',
+                    mapUrl: 'https://maps.google.com/maps?q=St.+LOTUS+Supermarket+Taunggyi&t=&z=16&ie=UTF8&iwloc=&output=embed',
+                    directMapLink: 'https://maps.app.goo.gl/1n4NA8NiH7UKeoR76'
+                },
+                products: [
+                    { id: 201, category: 'cosmetics', en: 'Hydrating Facial Serum & Skincare Set', mm: 'မျက်နှာအသားအရေထိန်း Serum နှင့် Skincare Set', img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80' },
+                    { id: 202, category: 'cosmetics', en: 'Natural Lip Tint & Matte Lipstick Collection', mm: 'နှုတ်ခမ်းနီနှင့် အလှပြင်ပစ္စည်း မျိုးစုံ', img: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=500&q=80' },
+                    { id: 203, category: 'fresh', en: 'Imported Apples, Oranges & Seasonal Fruits', mm: 'နိုင်ငံခြားဖြစ် ပန်းသီး၊ လိမ္မော်သီးနှင့် သစ်သီးမျိုးစုံ', img: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=500&q=80' },
+                    { id: 204, category: 'fresh', en: 'Fresh Sea Fish & Prawns Selection', mm: 'လတ်ဆတ်သော ပင်လယ်ငါးနှင့် ပုစွန်မျိုးစုံ', img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=500&q=80' },
+                    { id: 205, category: 'snacks', en: 'Imported Chocolates & Butter Cookies', mm: 'နိုင်ငံခြားဖြစ် ချောကလက်နှင့် ထောပတ်ဘီစကစ်', img: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=500&q=80' },
+                    { id: 206, category: 'snacks', en: 'Freshly Brewed Fruit Juices & Dairy Milk', mm: 'သစ်သီးဖျော်ရည်ဗူးများနှင့် နွားနို့မျိုးစုံ', img: 'https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=500&q=80' },
+                    { id: 207, category: 'dry', en: 'Japanese & Korean Instant Noodles Variety', mm: 'ဂျပန်နှင့် ကိုရီးယား ခေါက်ဆွဲခြောက်မျိုးစုံ', img: 'https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=500&q=80' },
+                    { id: 208, category: 'personal', en: 'Sensitive Skin Body Lotion & Face Wash', mm: 'မျက်နှာသစ်ဆေးနှင့် ခန္ဓာကိုယ်လိမ်း လိုးရှင်း', img: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=500&q=80' },
+                    { id: 209, category: 'household', en: 'Aromatic Home Diffuser & Tissue Box Set', mm: 'အိမ်ခန်းသုံး အမွှေးနံ့သာနှင့် တစ်ရှူးဘူးများ', img: 'https://images.unsplash.com/photo-1602928321679-560bb453f190?auto=format&fit=crop&w=500&q=80' }
+                ],
+                promotions: [
+                    {
+                        id: 'lp1',
+                        badgeEn: 'BEAUTY FAIR',
+                        badgeMm: 'အလှကုန် အထူးပွဲတော်',
+                        titleEn: 'Skincare & Cosmetics Celebration',
+                        titleMm: 'အလှကုန်နှင့် အသားအရေထိန်းပစ္စည်းများ အထူးပရိုမိုးရှင်း',
+                        descEn: 'Discover special gift-with-purchase sets across top skincare, sunscreen, and cosmetic brands exclusively at St.Lotus.',
+                        descMm: 'နာမည်ကြီး အလှကုန်နှင့် Skincare ပစ္စည်းများ ဝယ်ယူတိုင်း အထူးလက်ဆောင်ပစ္စည်းများ ရရှိနိုင်မည့် အခွင့်အရေးဖြစ်ပါသည်။',
+                        validEn: 'All Month Long',
+                        validMm: 'ယခုတစ်လလုံး',
+                        img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80'
+                    },
+                    {
+                        id: 'lp2',
+                        badgeEn: 'FRESH HARVEST',
+                        badgeMm: 'လတ်ဆတ်သစ်သီး ပရိုမိုးရှင်း',
+                        titleEn: 'Imported & Local Fruit Basket Deals',
+                        titleMm: 'လတ်ဆတ်သော သစ်သီးဝလံခြင်းတောင်း အထူးအစီအစဉ်',
+                        descEn: 'Custom-packed fresh fruit baskets for gifts or family health at special promotional prices.',
+                        descMm: 'လက်ဆောင်ပေးရန်နှင့် မိသားစုကျန်းမာရေးအတွက် လတ်ဆတ်သော သစ်သီးခြင်းတောင်းများကို အထူးနှုန်းထားဖြင့် ရရှိနိုင်ပါသည်။',
+                        validEn: 'Every Friday – Sunday',
+                        validMm: 'အပတ်စဉ် သောကြာ မှ တနင်္ဂနွေ အထိ',
+                        img: 'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=700&q=80'
+                    }
+                ]
+            }
+        };
 
-            Papa.parse(googleSheetCSVUrl, {
-                download: true,
-                header: true,
-                complete: function(results) {
-                    if (results.data && results.data.length > 0) {
-                        products = results.data.filter(p => p.name); // Filter empty rows
-                        renderCategoryOrProducts();
+        // Load Saved Data from LocalStorage or Fall Back to Defaults
+        const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbyJBeA-96Vga4ict-qlYhkKexDISbHWnMNY_WqClfbFU3q1dQOnS-B4gj2eINs0AYblZA/exec';
+        let categoriesData = JSON.parse(localStorage.getItem('cishtoo_categories')) || JSON.parse(JSON.stringify(defaultCategoriesData));
+        let storesData = JSON.parse(localStorage.getItem('cishtoo_stores')) || JSON.parse(JSON.stringify(defaultStoresData));
+        let secretClickCount = 0;
+        let secretClickTimer = null;
+
+        function handleSecretAdminTrigger() {
+            secretClickCount++;
+            clearTimeout(secretClickTimer);
+            if (secretClickCount >= 5) {
+                secretClickCount = 0;
+                openAdminModal();
+            } else {
+                secretClickTimer = setTimeout(() => {
+                    secretClickCount = 0;
+                }, 2000);
+            }
+        }
+
+        async function fetchProductsFromGoogleSheet() {
+            if (!GOOGLE_SHEET_API_URL) return;
+            try {
+                const response = await fetch(GOOGLE_SHEET_API_URL);
+                if (!response.ok) return;
+                const sheetRows = await response.json();
+                
+                if (Array.isArray(sheetRows) && sheetRows.length > 0) {
+                    const cis2Items = [];
+                    const lotusItems = [];
+
+                    sheetRows.forEach((row, index) => {
+                        const storeKey = String(row.store || '').toLowerCase().trim();
+                        const item = {
+                            id: row.id || (Date.now() + index),
+                            category: String(row.category || 'dry').toLowerCase().trim(),
+                            en: String(row.en || '').trim(),
+                            mm: String(row.mm || row.en || '').trim(),
+                            img: String(row.img || '').trim() || 'https://placehold.co/400x400/f1f5f9/64748b?text=Product'
+                        };
+                        if (item.en) {
+                            if (storeKey === 'lotus' || storeKey === 'st.lotus') {
+                                lotusItems.push(item);
+                            } else {
+                                cis2Items.push(item);
+                            }
+                        }
+                    });
+
+                    if (cis2Items.length > 0) storesData.cis2.products = cis2Items;
+                    if (lotusItems.length > 0) storesData.lotus.products = lotusItems;
+                    persistData();
+
+                    if (currentStore) {
+                        updateStoreUI();
+                    }
+                    if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) {
+                        renderAdminView();
                     }
                 }
-            });
-        }
-
-        function setActiveNav(navId, e) {
-            if(e) e.stopPropagation();
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.className = "nav-btn px-3.5 py-1.5 rounded-full text-gray-600 hover:text-emerald-600 font-medium text-sm flex items-center gap-1.5 transition";
-            });
-
-            const current = document.getElementById(`nav-${navId}`);
-            if(current) {
-                current.className = "nav-btn px-3.5 py-1.5 rounded-full bg-emerald-600 text-white font-medium text-sm flex items-center gap-1.5 transition shadow-sm";
+            } catch (err) {
+                console.warn('Could not sync with Google Sheet yet:', err);
             }
         }
 
-        function toggleDropdown(id, e) {
-            if(e) e.stopPropagation();
-            const target = document.getElementById(id);
-            const isHidden = target.classList.contains('hidden');
-            document.querySelectorAll('.dropdown-container > div').forEach(el => el.classList.add('hidden'));
-            if(isHidden) target.classList.remove('hidden');
-        }
-
-        function closeAllDropdowns(e) {
-            document.querySelectorAll('.dropdown-container > div').forEach(el => el.classList.add('hidden'));
-        }
-
-        function renderNavCategories() {
-            const container = document.getElementById('navCategoriesList');
-            container.innerHTML = '';
-            allCategories.forEach(cat => {
-                const btn = document.createElement('button');
-                btn.className = `w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition ${activeCategory === cat.name ? 'bg-emerald-600 text-white' : 'text-gray-600 hover:bg-emerald-50 hover:text-emerald-700'}`;
-                btn.onclick = () => selectMainCategory(cat.name);
-                
-                btn.innerHTML = `
-                    <span class="flex items-center gap-2">
-                        <img src="${cat.image}" alt="${cat.name}" class="w-4 h-4 object-contain"> 
-                        ${cat.name}
-                    </span>`;
-                    
-                container.appendChild(btn);
-            });
-        }
-
-        function selectMainCategory(catName) {
-            activeCategory = catName;
-            activeSubCategory = 'all';
-            updateTitleAndBackButton();
-            renderNavCategories();
-            renderCategoryOrProducts();
-            closeAllDropdowns();
-        }
-
-        function selectSubCategory(subName) {
-            activeSubCategory = subName;
-            updateTitleAndBackButton();
-            renderProductsOnly();
-        }
-
-        function goBackLevel() {
-            if (activeSubCategory !== 'all') {
-                activeSubCategory = 'all';
-                updateTitleAndBackButton();
-                renderCategoryOrProducts();
-            } else if (activeCategory !== 'all') {
-                resetCategoryFilter();
-            }
-        }
-
-        function resetCategoryFilter() {
-            activeCategory = 'all';
-            activeSubCategory = 'all';
-            updateTitleAndBackButton();
-            renderNavCategories();
-            renderProductsOnly();
-        }
-
-        function updateTitleAndBackButton() {
-            const backBtn = document.getElementById('backBtn');
-            const title = document.getElementById('currentCategoryTitle');
-
-            if (activeCategory === 'all') {
-                title.innerText = 'All Products';
-                backBtn.classList.add('hidden');
-            } else if (activeCategory !== 'all' && activeSubCategory === 'all') {
-                title.innerText = activeCategory;
-                backBtn.classList.remove('hidden');
-            } else {
-                title.innerText = `${activeCategory} > ${activeSubCategory}`;
-                backBtn.classList.remove('hidden');
-            }
-        }
-
-        // Sub-categories များအတွက် Image Card ပြသပေးခြင်း
-        function renderCategoryOrProducts() {
-            const grid = document.getElementById('productsGrid');
-            const selectedCatObj = allCategories.find(c => c.name === activeCategory);
-
-            if (selectedCatObj && selectedCatObj.subCategories && activeSubCategory === 'all') {
-                grid.innerHTML = '';
-                selectedCatObj.subCategories.forEach(sub => {
-                    const card = document.createElement('div');
-                    card.className = "bg-white border border-gray-200 rounded-2xl overflow-hidden cursor-pointer hover:border-emerald-500 hover:shadow-md transition group text-center";
-                    card.onclick = () => selectSubCategory(sub.name);
-                    card.innerHTML = `
-                        <div class="h-28 bg-gray-100 overflow-hidden relative">
-                            <img src="${sub.image}" alt="${sub.name}" class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300">
-                        </div>
-                        <div class="p-3">
-                            <h4 class="font-bold text-gray-800 text-xs leading-tight">${sub.name}</h4>
-                            <span class="text-[10px] text-emerald-600 font-semibold mt-1 inline-block">Explore <i class="fa-solid fa-arrow-right text-[8px]"></i></span>
-                        </div>
-                    `;
-                    grid.appendChild(card);
+        async function syncProductToGoogleSheet(payload) {
+            if (!GOOGLE_SHEET_API_URL) return;
+            try {
+                await fetch(GOOGLE_SHEET_API_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
                 });
-            } else {
-                renderProductsOnly();
+            } catch (err) {
+                console.warn('Failed to push update to Google Sheet:', err);
             }
         }
 
-        function renderProductsOnly() {
-            const grid = document.getElementById('productsGrid');
-            const searchVal = document.getElementById('searchInput').value.toLowerCase();
-            grid.innerHTML = '';
+        function persistData() {
+            try {
+                localStorage.setItem('cishtoo_categories', JSON.stringify(categoriesData));
+                localStorage.setItem('cishtoo_stores', JSON.stringify(storesData));
+            } catch (e) {
+                showToast('Storage limit reached. Try using image URLs instead of large uploads.');
+            }
+        }
 
-            const filtered = products.filter(p => {
-                const matchBranch = (activeBranch === 'all') || (p.store === activeBranch) || (p.store === 'all');
-                const matchCategory = (activeCategory === 'all') || (p.category === activeCategory);
-                const matchSubCategory = (activeSubCategory === 'all') || (p.subCategory === activeSubCategory);
-                const matchSearch = p.name ? p.name.toLowerCase().includes(searchVal) : false;
-                return matchBranch && matchCategory && matchSubCategory && matchSearch;
+        // 4. APPLICATION STATE
+        let currentLang = 'en'; // 'en' or 'mm'
+        let currentStore = null; // 'cis2' or 'lotus'
+        let currentTab = 'catalog'; // 'catalog', 'promotions', 'contact'
+        let selectedCategory = 'all';
+        let isAdminAuthenticated = false;
+        let currentAdminTab = 'products';
+
+        // 5. INITIALIZATION
+        window.onload = function () {
+            lucide.createIcons();
+            applyTranslations();
+            fetchProductsFromGoogleSheet();
+        };
+
+        // 6. LANGUAGE SWITCHING
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'mm' : 'en';
+            document.getElementById('lang-label').textContent = currentLang === 'en' ? 'မြန်မာ' : 'English';
+            applyTranslations();
+            
+            if (currentStore) {
+                updateStoreUI();
+            }
+        }
+
+        function applyTranslations() {
+            const dict = i18n[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+            const searchInput = document.getElementById('product-search');
+            if (searchInput) {
+                searchInput.placeholder = dict.searchPlaceholder;
+            }
+        }
+
+        // 7. STORE SELECTION & NAVIGATION
+        function selectStore(storeKey) {
+            currentStore = storeKey;
+            selectedCategory = 'all';
+            document.getElementById('product-search').value = '';
+
+            // Toggle Views
+            document.getElementById('landing-view').classList.add('hidden');
+            document.getElementById('store-view').classList.remove('hidden');
+
+            // Show Header Badge & Switch Button
+            const badge = document.getElementById('active-store-badge');
+            const badgeText = document.getElementById('badge-store-name');
+            const switchBtn = document.getElementById('switch-store-btn');
+
+            badge.classList.remove('hidden');
+            badge.classList.add('flex');
+            switchBtn.classList.remove('hidden');
+            switchBtn.classList.add('flex');
+
+            badgeText.textContent = storesData[storeKey].name;
+            badgeText.className = `px-3 py-1 rounded-full text-xs sm:text-sm font-bold text-white shadow-sm ${storesData[storeKey].theme.badgeBg}`;
+
+            updateStoreUI();
+            switchTab('catalog');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            currentStore = null;
+            document.getElementById('store-view').classList.add('hidden');
+            document.getElementById('landing-view').classList.remove('hidden');
+
+            document.getElementById('active-store-badge').classList.add('hidden');
+            document.getElementById('active-store-badge').classList.remove('flex');
+            document.getElementById('switch-store-btn').classList.add('hidden');
+            document.getElementById('switch-store-btn').classList.remove('flex');
+            
+            updateFloatingChatLinks();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateStoreUI() {
+            if (!currentStore) return;
+            const store = storesData[currentStore];
+
+            // Update Banner Theme & Text
+            const banner = document.getElementById('store-banner');
+            banner.className = `py-8 sm:py-10 px-4 sm:px-6 lg:px-8 text-white transition-colors duration-300 ${store.theme.bannerBg}`;
+            document.getElementById('store-hero-title').textContent = store.name;
+            document.getElementById('store-hero-subtitle').textContent = currentLang === 'en' ? store.heroSubtitleEn : store.heroSubtitleMm;
+
+            // Update Contact Section Details
+            document.getElementById('contact-store-name').textContent = store.name;
+            document.getElementById('contact-address').textContent = currentLang === 'en' ? store.contact.addressEn : store.contact.addressMm;
+            document.getElementById('contact-phone').textContent = store.contact.phone;
+            document.getElementById('contact-hours').textContent = currentLang === 'en' ? store.contact.hoursEn : store.contact.hoursMm;
+            document.getElementById('store-map-iframe').src = store.contact.mapUrl;
+            document.getElementById('open-map-link').href = store.contact.directMapLink;
+
+            // Update Viber & Messenger Links
+            const viberNum = store.contact.viberNumber || '+959790970500';
+            const encodedViber = encodeURIComponent(viberNum);
+            const viberHref = `viber://chat?number=${encodedViber}`;
+            const messengerHref = store.contact.messengerUrl || 'https://m.me/';
+
+            document.getElementById('contact-viber-btn').href = viberHref;
+            document.getElementById('contact-messenger-btn').href = messengerHref;
+            updateFloatingChatLinks();
+
+            ['contact-icon-bg-1', 'contact-icon-bg-2', 'contact-icon-bg-3'].forEach(id => {
+                document.getElementById(id).className = `w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 text-white ${store.theme.iconBg}`;
             });
 
-            if(filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-10 text-gray-400 text-sm">No products found in this category.</div>`;
+            // Re-render Dynamic Content
+            renderCategoryFilters();
+            renderProducts();
+            renderPromotions();
+            updateTabStyles();
+        }
+
+        function toggleFloatingChat() {
+            const menu = document.getElementById('floating-chat-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                menu.classList.add('flex');
+            } else {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+            }
+        }
+
+        function updateFloatingChatLinks() {
+            const store = currentStore ? storesData[currentStore] : storesData.cis2;
+            const titleEl = document.getElementById('float-store-title');
+            const viberLink = document.getElementById('float-viber-link');
+            const viberNumLabel = document.getElementById('float-viber-num');
+            const messengerLink = document.getElementById('float-messenger-link');
+
+            const viberNum = store.contact.viberNumber || '+959790970500';
+            titleEl.textContent = currentStore ? store.name : 'Cishtoo Holding Co., Ltd.';
+            viberLink.href = `viber://chat?number=${encodeURIComponent(viberNum)}`;
+            viberNumLabel.textContent = viberNum;
+            messengerLink.href = store.contact.messengerUrl || 'https://m.me/';
+        }
+
+        function updateStoreUI() {
+            if (!currentStore) return;
+            const store = storesData[currentStore];
+
+            // Update Banner Theme & Text
+            const banner = document.getElementById('store-banner');
+            banner.className = `py-8 sm:py-10 px-4 sm:px-6 lg:px-8 text-white transition-colors duration-300 ${store.theme.bannerBg}`;
+            document.getElementById('store-hero-title').textContent = store.name;
+            document.getElementById('store-hero-subtitle').textContent = currentLang === 'en' ? store.heroSubtitleEn : store.heroSubtitleMm;
+
+            // Update Contact Section Details
+            document.getElementById('contact-store-name').textContent = store.name;
+            document.getElementById('contact-address').textContent = currentLang === 'en' ? store.contact.addressEn : store.contact.addressMm;
+            document.getElementById('contact-phone').textContent = store.contact.phone;
+            document.getElementById('contact-hours').textContent = currentLang === 'en' ? store.contact.hoursEn : store.contact.hoursMm;
+            
+            const mapIframe = document.getElementById('store-map-iframe');
+            if (mapIframe) {
+                mapIframe.src = store.contact.mapUrl;
+            }
+            document.getElementById('open-map-link').href = store.contact.directMapLink;
+
+            // Update Viber & Messenger Links
+            const viberNum = store.contact.viberNumber || '+959790970500';
+            const encodedViber = encodeURIComponent(viberNum);
+            const viberHref = `viber://chat?number=${encodedViber}`;
+            const messengerHref = store.contact.messengerUrl || 'https://m.me/';
+
+            document.getElementById('contact-viber-btn').href = viberHref;
+            document.getElementById('contact-messenger-btn').href = messengerHref;
+            updateFloatingChatLinks();
+
+            ['contact-icon-bg-1', 'contact-icon-bg-2', 'contact-icon-bg-3'].forEach(id => {
+                document.getElementById(id).className = `w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 text-white ${store.theme.iconBg}`;
+            });
+
+            // Re-render Dynamic Content
+            renderCategoryFilters();
+            renderProducts();
+            renderPromotions();
+            updateTabStyles();
+        }
+
+        function toggleFloatingChat() {
+            const menu = document.getElementById('floating-chat-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                menu.classList.add('flex');
+            } else {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+            }
+        }
+
+        function updateFloatingChatLinks() {
+            const store = currentStore ? storesData[currentStore] : storesData.cis2;
+            const titleEl = document.getElementById('float-store-title');
+            const viberLink = document.getElementById('float-viber-link');
+            const viberNumLabel = document.getElementById('float-viber-num');
+            const messengerLink = document.getElementById('float-messenger-link');
+
+            const viberNum = store.contact.viberNumber || '+959790970500';
+            titleEl.textContent = currentStore ? store.name : 'Cishtoo Holding Co., Ltd.';
+            viberLink.href = `viber://chat?number=${encodeURIComponent(viberNum)}`;
+            viberNumLabel.textContent = viberNum;
+            messengerLink.href = store.contact.messengerUrl || 'https://m.me/';
+        }
+
+        // 8. SUB-NAVIGATION TABS (Catalog / Promotions / Contact)
+        function switchTab(tabName) {
+            currentTab = tabName;
+            
+            document.getElementById('section-catalog').classList.add('hidden');
+            document.getElementById('section-promotions').classList.add('hidden');
+            document.getElementById('section-contact').classList.add('hidden');
+
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            updateTabStyles();
+            lucide.createIcons();
+        }
+
+        function updateTabStyles() {
+            if (!currentStore) return;
+            const theme = storesData[currentStore].theme;
+            const tabs = ['catalog', 'promotions', 'contact'];
+
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const isActive = t === currentTab;
+                btn.className = `tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all whitespace-nowrap relative ${isActive ? theme.activeTab : theme.inactiveTab}`;
+            });
+        }
+
+        // 9. RENDER SCALABLE CATEGORIES & PRODUCTS (Photo + Name Only)
+        function renderCategoryFilters() {
+            const container = document.getElementById('category-filters');
+            const theme = storesData[currentStore].theme;
+            const allLabel = i18n[currentLang].allCategories;
+
+            let html = `
+                <button onclick="setCategory('all')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all whitespace-nowrap flex items-center gap-2 ${selectedCategory === 'all' ? theme.activeCat : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}">
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                    <span>${allLabel}</span>
+                </button>
+            `;
+
+            categoriesData.forEach(cat => {
+                const isSelected = selectedCategory === cat.id;
+                const label = currentLang === 'en' ? cat.en : cat.mm;
+                html += `
+                    <button onclick="setCategory('${cat.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all whitespace-nowrap flex items-center gap-2 ${isSelected ? theme.activeCat : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}">
+                        <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+                        <span>${label}</span>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function setCategory(catId) {
+            selectedCategory = catId;
+            renderCategoryFilters();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            if (!currentStore) return;
+            const store = storesData[currentStore];
+            const searchQuery = document.getElementById('product-search').value.toLowerCase().trim();
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-products');
+
+            const filtered = store.products.filter(item => {
+                const matchesCat = selectedCategory === 'all' || item.category === selectedCategory;
+                const matchesSearch = item.en.toLowerCase().includes(searchQuery) || item.mm.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            document.getElementById('product-count').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
                 return;
             }
 
-            filtered.forEach(p => {
-                const card = document.createElement('div');
-                card.className = "bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition group";
-                card.innerHTML = `
-                    <div class="h-36 bg-gray-100 overflow-hidden relative">
-                        <img src="${p.image || 'https://via.placeholder.com/150'}" class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300">
-                    </div>
-                    <div class="p-3">
-                        <span class="text-[10px] text-gray-400 font-medium">${p.category} • ${p.subCategory || ''}</span>
-                        <h4 class="font-bold text-gray-800 text-xs mt-0.5 line-clamp-1">${p.name}</h4>
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                const title = currentLang === 'en' ? product.en : product.mm;
+                const catObj = categoriesData.find(c => c.id === product.category);
+                const catName = catObj ? (currentLang === 'en' ? catObj.en : catObj.mm) : '';
+
+                return `
+                    <div class="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+                        <!-- Product Image -->
+                        <div class="aspect-square bg-slate-100 overflow-hidden relative">
+                            <img 
+                                src="${product.img}" 
+                                alt="${title}" 
+                                onerror="this.src='https://placehold.co/400x400/f1f5f9/64748b?text=Product'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                        </div>
+                        <!-- Product Name & Category Tag (No prices or stock counts as requested) -->
+                        <div class="p-4 flex-grow flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-semibold text-slate-400 block mb-1 line-clamp-1">${catName}</span>
+                                <h3 class="font-bold text-slate-800 text-sm sm:text-base leading-snug group-hover:text-slate-950">
+                                    ${title}
+                                </h3>
+                            </div>
+                        </div>
                     </div>
                 `;
-                grid.appendChild(card);
-            });
+            }).join('');
         }
 
-        function searchProducts() { renderProductsOnly(); }
+        // 10. RENDER PROMOTIONS
+        function renderPromotions() {
+            if (!currentStore) return;
+            const store = storesData[currentStore];
+            const grid = document.getElementById('promotions-grid');
+            const validLabel = i18n[currentLang].validUntil;
 
-        function selectStoreBranch(branch) {
-            activeBranch = branch;
-            const badge = document.getElementById('activeBranchBadge');
-            const label = document.getElementById('selectedBranchLabel');
+            grid.innerHTML = store.promotions.map(promo => {
+                const badge = currentLang === 'en' ? promo.badgeEn : promo.badgeMm;
+                const title = currentLang === 'en' ? promo.titleEn : promo.titleMm;
+                const desc = currentLang === 'en' ? promo.descEn : promo.descMm;
+                const valid = currentLang === 'en' ? promo.validEn : promo.validMm;
 
-            if(branch === 'cis2') {
-                badge.innerText = 'CIS2 Mandalay';
-                label.innerText = 'CIS2 Store';
-            } else if(branch === 'stlotus') {
-                badge.innerText = 'St. Lotus Taunggyi';
-                label.innerText = 'St. Lotus Store';
-            } else {
-                badge.innerText = 'All Branches';
-                label.innerText = 'All Stores';
-            }
+                return `
+                    <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="h-52 bg-slate-100 relative overflow-hidden">
+                            <img 
+                                src="${promo.img}" 
+                                alt="${title}" 
+                                onerror="this.src='https://placehold.co/600x400/f1f5f9/64748b?text=Special+Offer'"
+                                class="w-full h-full object-cover"
+                            >
+                            <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide shadow-md ${store.theme.promoBadge}">
+                                ${badge}
+                            </span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-extrabold text-slate-900 mb-2.5 leading-snug">${title}</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-5">${desc}</p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-slate-500">
+                                <i data-lucide="calendar" class="w-4 h-4 text-slate-400"></i>
+                                <span>${validLabel} ${valid}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
 
-            renderCategoryOrProducts();
-            initBannerCarousel();
+            lucide.createIcons();
         }
 
-        function initBannerCarousel() {
-            if (slideInterval) clearInterval(slideInterval);
-            currentSlide = 0;
+        // 11. COPY ADDRESS HELPER (Using execCommand for iFrame safety)
+        function copyStoreAddress() {
+            if (!currentStore) return;
+            const store = storesData[currentStore];
+            const textToCopy = currentLang === 'en' ? store.contact.addressEn : store.contact.addressMm;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(i18n[currentLang].copiedToast);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
             
-            const currentSlides = bannerStoreData[activeBranch] || bannerStoreData['all'];
-            const dotsContainer = document.getElementById('bannerDots');
-            dotsContainer.innerHTML = '';
-
-            currentSlides.forEach((_, idx) => {
-                const dot = document.createElement('button');
-                dot.className = `h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'bg-emerald-500 w-6' : 'bg-white/50 w-2'}`;
-                dot.onclick = () => showSlide(idx);
-                dotsContainer.appendChild(dot);
-            });
-
-            updateSlideContent();
-
-            slideInterval = setInterval(() => {
-                currentSlide = (currentSlide + 1) % currentSlides.length;
-                updateSlideContent();
-            }, 4000);
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
         }
 
-        function showSlide(index) {
-            currentSlide = index;
-            updateSlideContent();
-        }
-
-        function updateSlideContent() {
-            const currentSlides = bannerStoreData[activeBranch] || bannerStoreData['all'];
-            const slide = currentSlides[currentSlide];
-            const container = document.getElementById('bannerContainer');
-
-            if(slide && container) {
-                container.style.backgroundImage = `url('${slide.img}')`;
-                document.getElementById('bannerTag').innerText = slide.tag;
-                document.getElementById('bannerTitle').innerText = slide.title;
-                document.getElementById('bannerDesc').innerText = slide.desc;
-
-                const dots = document.getElementById('bannerDots').children;
-                Array.from(dots).forEach((dot, idx) => {
-                    dot.className = `h-2 rounded-full transition-all duration-300 ${idx === currentSlide ? 'bg-emerald-500 w-6' : 'bg-white/50 w-2'}`;
-                });
+        // =====================================================================
+        // 12. ADMIN PANEL LOGIC (CRUD FOR PRODUCTS, CATEGORIES & PROMOTIONS)
+        // =====================================================================
+        function openAdminModal() {
+            if (isAdminAuthenticated) {
+                openAdminPanel();
+            } else {
+                document.getElementById('admin-pin-input').value = '';
+                document.getElementById('admin-pin-error').classList.add('hidden');
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
             }
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function verifyAdminPin() {
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            if (pin === '1234') {
+                isAdminAuthenticated = true;
+                closeAdminLogin();
+                openAdminPanel();
+            } else {
+                document.getElementById('admin-pin-error').classList.remove('hidden');
+            }
+        }
+
+        function openAdminPanel() {
+            if (currentStore) {
+                document.getElementById('admin-store-select').value = currentStore;
+            }
+            document.getElementById('admin-panel-modal').classList.remove('hidden');
+            renderAdminView();
+            lucide.createIcons();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('admin-panel-modal').classList.add('hidden');
+            if (currentStore) {
+                updateStoreUI();
+            }
+        }
+
+        function switchAdminTab(tab) {
+            currentAdminTab = tab;
+            ['products', 'categories', 'promotions', 'social'].forEach(t => {
+                const btn = document.getElementById(`admin-tab-${t}`);
+                const sec = document.getElementById(`admin-sec-${t}`);
+                if (t === tab) {
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition-all whitespace-nowrap';
+                    sec.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap';
+                    sec.classList.add('hidden');
+                }
+            });
+            renderAdminView();
+        }
+
+        // Convert uploaded local image file into compressed Data URL
+        function handleImageUpload(event, targetInputId) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 600;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height && width > maxDim) {
+                        height *= maxDim / width;
+                        width = maxDim;
+                    } else if (height > maxDim) {
+                        width *= maxDim / height;
+                        height = maxDim;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    document.getElementById(targetInputId).value = canvas.toDataURL('image/jpeg', 0.8);
+                    showToast('Photo uploaded & ready!');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderAdminView() {
+            const storeKey = document.getElementById('admin-store-select').value;
+            const store = storesData[storeKey];
+
+            // Populate Category Dropdown in Product Form
+            const catSelect = document.getElementById('prod-cat-input');
+            catSelect.innerHTML = categoriesData.map(c => 
+                `<option value="${c.id}">${c.en} (${c.mm})</option>`
+            ).join('');
+
+            // Render Products List
+            const prodList = document.getElementById('admin-products-list');
+            prodList.innerHTML = store.products.map(p => {
+                const cat = categoriesData.find(c => c.id === p.category);
+                return `
+                    <div class="bg-white p-3 rounded-2xl border border-slate-200 flex items-center gap-3 shadow-sm">
+                        <img src="${p.img}" onerror="this.src='https://placehold.co/100x100/f1f5f9/64748b?text=Item'" class="w-14 h-14 rounded-xl object-cover flex-shrink-0 bg-slate-100">
+                        <div class="flex-grow min-w-0">
+                            <span class="text-[10px] font-bold text-cishtoo-teal uppercase block truncate">${cat ? cat.en : p.category}</span>
+                            <p class="font-bold text-slate-900 text-xs truncate">${p.en}</p>
+                            <p class="text-slate-500 text-xs truncate">${p.mm}</p>
+                        </div>
+                        <div class="flex flex-col gap-1 flex-shrink-0">
+                            <button onclick="editProduct(${p.id})" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700" title="Edit">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="deleteProduct(${p.id})" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600" title="Delete">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Categories List
+            const catList = document.getElementById('admin-categories-list');
+            catList.innerHTML = categoriesData.map(c => `
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 flex items-center justify-between gap-2 shadow-sm">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 h-8 rounded-lg bg-teal-50 text-cishtoo-teal flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="${c.icon}" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-bold text-slate-900 text-xs truncate">${c.en}</p>
+                            <p class="text-slate-500 text-xs truncate">${c.mm}</p>
+                        </div>
+                    </div>
+                    <button onclick="deleteCategory('${c.id}')" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 flex-shrink-0" title="Delete Category">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            // Render Promotions List
+            const promoList = document.getElementById('admin-promos-list');
+            promoList.innerHTML = store.promotions.map(pr => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex items-start gap-3 shadow-sm">
+                    <img src="${pr.img}" onerror="this.src='https://placehold.co/150x100/f1f5f9/64748b?text=Promo'" class="w-20 h-20 rounded-xl object-cover flex-shrink-0 bg-slate-100">
+                    <div class="flex-grow min-w-0">
+                        <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-100 text-pink-700 mb-1">${pr.badgeEn}</span>
+                        <h5 class="font-bold text-slate-900 text-sm truncate">${pr.titleEn}</h5>
+                        <p class="text-slate-500 text-xs truncate">${pr.titleMm}</p>
+                        <p class="text-[11px] text-slate-400 mt-1">${pr.validEn}</p>
+                    </div>
+                    <div class="flex flex-col gap-1.5 flex-shrink-0">
+                        <button onclick="editPromotion('${pr.id}')" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700" title="Edit">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="deletePromotion('${pr.id}')" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600" title="Delete">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Populate Social Settings Inputs
+            document.getElementById('social-viber-input').value = store.contact.viberNumber || '';
+            document.getElementById('social-messenger-input').value = store.contact.messengerUrl || '';
+
+            lucide.createIcons();
+        }
+
+        function saveSocialLinks() {
+            const storeKey = document.getElementById('admin-store-select').value;
+            const viberNumber = document.getElementById('social-viber-input').value.trim();
+            const messengerUrl = document.getElementById('social-messenger-input').value.trim() || 'https://m.me/';
+
+            storesData[storeKey].contact.viberNumber = viberNumber;
+            storesData[storeKey].contact.messengerUrl = messengerUrl;
+
+            persistData();
+            if (currentStore === storeKey) updateStoreUI();
+            updateFloatingChatLinks();
+            showToast('Viber & Messenger links updated!');
+        }
+
+        // PRODUCT CRUD
+        function saveProduct() {
+            const storeKey = document.getElementById('admin-store-select').value;
+            const editId = document.getElementById('edit-prod-id').value;
+            const category = document.getElementById('prod-cat-input').value;
+            const en = document.getElementById('prod-en-input').value.trim();
+            const mm = document.getElementById('prod-mm-input').value.trim() || en;
+            const img = document.getElementById('prod-img-input').value.trim() || 'https://placehold.co/400x400/f1f5f9/64748b?text=Product';
+
+            if (!en) {
+                showToast('Please enter a product name.');
+                return;
+            }
+
+            if (editId) {
+                const idx = storesData[storeKey].products.findIndex(p => p.id == editId);
+                if (idx !== -1) {
+                    storesData[storeKey].products[idx] = { id: Number(editId), category, en, mm, img };
+                }
+                syncProductToGoogleSheet({ action: 'delete', id: Number(editId) });
+                syncProductToGoogleSheet({ action: 'add', id: Number(editId), store: storeKey, category, en, mm, img });
+                showToast('Product updated & synced to Google Sheets!');
+            } else {
+                const newId = Date.now();
+                storesData[storeKey].products.unshift({ id: newId, category, en, mm, img });
+                syncProductToGoogleSheet({ action: 'add', id: newId, store: storeKey, category, en, mm, img });
+                showToast('New product added & synced to Google Sheets!');
+            }
+
+            persistData();
+            resetProductForm();
+            renderAdminView();
+            if (currentStore === storeKey) updateStoreUI();
+        }
+
+        function editProduct(id) {
+            const storeKey = document.getElementById('admin-store-select').value;
+            const prod = storesData[storeKey].products.find(p => p.id === id);
+            if (!prod) return;
+
+            document.getElementById('edit-prod-id').value = prod.id;
+            document.getElementById('prod-cat-input').value = prod.category;
+            document.getElementById('prod-en-input').value = prod.en;
+            document.getElementById('prod-mm-input').value = prod.mm;
+            document.getElementById('prod-img-input').value = prod.img;
+            document.getElementById('cancel-edit-prod-btn').classList.remove('hidden');
+            document.getElementById('save-prod-btn-text').textContent = 'Update Product';
+        }
+
+        function resetProductForm() {
+            document.getElementById('edit-prod-id').value = '';
+            document.getElementById('prod-en-input').value = '';
+            document.getElementById('prod-mm-input').value = '';
+            document.getElementById('prod-img-input').value = '';
+            document.getElementById('cancel-edit-prod-btn').classList.add('hidden');
+            document.getElementById('save-prod-btn-text').textContent = i18n[currentLang].saveProductBtn;
+        }
+
+        function deleteProduct(id) {
+            const storeKey = document.getElementById('admin-store-select').value;
+            storesData[storeKey].products = storesData[storeKey].products.filter(p => p.id !== id);
+            syncProductToGoogleSheet({ action: 'delete', id: id });
+            persistData();
+            renderAdminView();
+            if (currentStore === storeKey) updateStoreUI();
+            showToast('Product deleted & synced with Google Sheets.');
+        }
+
+        // CATEGORY CRUD
+        function addCategory() {
+            const en = document.getElementById('cat-en-input').value.trim();
+            const mm = document.getElementById('cat-mm-input').value.trim() || en;
+            const icon = document.getElementById('cat-icon-input').value;
+
+            if (!en) {
+                showToast('Please enter a category name.');
+                return;
+            }
+
+            const id = 'cat_' + Date.now();
+            categoriesData.push({ id, icon, en, mm });
+            document.getElementById('cat-en-input').value = '';
+            document.getElementById('cat-mm-input').value = '';
+
+            persistData();
+            renderAdminView();
+            if (currentStore) updateStoreUI();
+            showToast('New category added!');
+        }
+
+        function deleteCategory(catId) {
+            if (categoriesData.length <= 1) {
+                showToast('At least one category must remain.');
+                return;
+            }
+            categoriesData = categoriesData.filter(c => c.id !== catId);
+            if (selectedCategory === catId) selectedCategory = 'all';
+            persistData();
+            renderAdminView();
+            if (currentStore) updateStoreUI();
+            showToast('Category removed.');
+        }
+
+        // PROMOTION CRUD
+        function savePromotion() {
+            const storeKey = document.getElementById('admin-store-select').value;
+            const editId = document.getElementById('edit-promo-id').value;
+            const badgeEn = document.getElementById('promo-badge-en').value.trim() || 'SPECIAL OFFER';
+            const badgeMm = document.getElementById('promo-badge-mm').value.trim() || 'အထူးအစီအစဉ်';
+            const titleEn = document.getElementById('promo-title-en').value.trim();
+            const titleMm = document.getElementById('promo-title-mm').value.trim() || titleEn;
+            const descEn = document.getElementById('promo-desc-en').value.trim();
+            const descMm = document.getElementById('promo-desc-mm').value.trim() || descEn;
+            const validEn = document.getElementById('promo-valid-en').value.trim() || 'Limited Time';
+            const validMm = document.getElementById('promo-valid-mm').value.trim() || 'ကာလအကန့်အသတ်ဖြင့်';
+            const img = document.getElementById('promo-img-input').value.trim() || 'https://placehold.co/600x400/f1f5f9/64748b?text=Special+Offer';
+
+            if (!titleEn) {
+                showToast('Please enter a promotion title.');
+                return;
+            }
+
+            const promoObj = {
+                id: editId || ('promo_' + Date.now()),
+                badgeEn, badgeMm, titleEn, titleMm, descEn, descMm, validEn, validMm, img
+            };
+
+            if (editId) {
+                const idx = storesData[storeKey].promotions.findIndex(p => p.id === editId);
+                if (idx !== -1) storesData[storeKey].promotions[idx] = promoObj;
+                showToast('Promotion updated!');
+            } else {
+                storesData[storeKey].promotions.unshift(promoObj);
+                showToast('New promotion published!');
+            }
+
+            persistData();
+            resetPromoForm();
+            renderAdminView();
+            if (currentStore === storeKey) updateStoreUI();
+        }
+
+        function editPromotion(id) {
+            const storeKey = document.getElementById('admin-store-select').value;
+            const pr = storesData[storeKey].promotions.find(p => p.id === id);
+            if (!pr) return;
+
+            document.getElementById('edit-promo-id').value = pr.id;
+            document.getElementById('promo-badge-en').value = pr.badgeEn;
+            document.getElementById('promo-badge-mm').value = pr.badgeMm;
+            document.getElementById('promo-title-en').value = pr.titleEn;
+            document.getElementById('promo-title-mm').value = pr.titleMm;
+            document.getElementById('promo-desc-en').value = pr.descEn;
+            document.getElementById('promo-desc-mm').value = pr.descMm;
+            document.getElementById('promo-valid-en').value = pr.validEn;
+            document.getElementById('promo-valid-mm').value = pr.validMm;
+            document.getElementById('promo-img-input').value = pr.img;
+            document.getElementById('cancel-edit-promo-btn').classList.remove('hidden');
+            document.getElementById('save-promo-btn-text').textContent = 'Update Promotion';
+        }
+
+        function resetPromoForm() {
+            document.getElementById('edit-promo-id').value = '';
+            document.getElementById('promo-badge-en').value = '';
+            document.getElementById('promo-badge-mm').value = '';
+            document.getElementById('promo-title-en').value = '';
+            document.getElementById('promo-title-mm').value = '';
+            document.getElementById('promo-desc-en').value = '';
+            document.getElementById('promo-desc-mm').value = '';
+            document.getElementById('promo-valid-en').value = '';
+            document.getElementById('promo-valid-mm').value = '';
+            document.getElementById('promo-img-input').value = '';
+            document.getElementById('cancel-edit-promo-btn').classList.add('hidden');
+            document.getElementById('save-promo-btn-text').textContent = i18n[currentLang].savePromoBtn;
+        }
+
+        function deletePromotion(id) {
+            const storeKey = document.getElementById('admin-store-select').value;
+            storesData[storeKey].promotions = storesData[storeKey].promotions.filter(p => p.id !== id);
+            persistData();
+            renderAdminView();
+            if (currentStore === storeKey) updateStoreUI();
+            showToast('Promotion deleted.');
+        }
+
+        function resetDemoData() {
+            localStorage.removeItem('cishtoo_categories');
+            localStorage.removeItem('cishtoo_stores');
+            categoriesData = JSON.parse(JSON.stringify(defaultCategoriesData));
+            storesData = JSON.parse(JSON.stringify(defaultStoresData));
+            renderAdminView();
+            if (currentStore) updateStoreUI();
+            showToast('Reset to original default data!');
         }
     </script>
 </body>
